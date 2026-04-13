@@ -1,0 +1,2641 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `53c56d87-7b9b-4cc1-9a38-4060fbcae885`  
+> - **Started:** 4/13/2026, 5:50:26 AM  
+> - **Duration:** 2m 59s  
+> - **Exported:** 4/13/2026, 5:53:26 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_3ead52a6.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 10s</sub>
+
+### ✅ `sql`
+
+**Track current work**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "description": "Track current work",
+  "query": "INSERT OR REPLACE INTO todos (id, title, description, status) VALUES ('read-task-instructions', 'Read task prompt', 'Open the external prompt file and determine the required code changes and validation steps.', 'in_progress');"
+}
+```
+
+</details>
+
+```
+1 row(s) inserted. Last inserted row ID: 1.
+```
+
+
+---
+
+<sub>⏱️ 10s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_3ead52a6.txt.**
+
+/tmp/prompt_3ead52a6.txt
+
+<details>
+<summary>71 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant code and tests, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: marshmallow-code/marshmallow
+7. - Local repo: /tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo  (read & edit files here)
+8. - Docker container: bugbash-9310e80e  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. After upgrading marshmallow to the latest version, all my schemas that use `Method` fields are crashing with a `TypeError` when I try to serialize (dump) objects.
+12. 
+13. I have a schema like this:
+14. 
+15. ```python
+16. from marshmallow import Schema, fields
+17. 
+18. class ProductSchema(Schema):
+19.     name = fields.Str()
+20.     is_available = fields.Method('check_availability')
+21. 
+22.     def check_availability(self, obj):
+23.         return obj.stock > 0
+24. ```
+25. 
+26. Before the upgrade, `ProductSchema().dump(product)` worked perfectly. Now it throws:
+27. 
+28. ```
+29. TypeError: ProductSchema.check_availability() got an unexpected keyword argument 'field_name'
+30. ```
+31. 
+32. I haven't changed any of my code — this started happening immediately after updating the package. It seems like marshmallow is now trying to pass some extra argument to my method that it didn't pass before.
+33. 
+34. This affects every single schema in my project that uses `Method` fields. My serialize methods all follow the documented signature `def my_method(self, obj)` as shown in the marshmallow docs, so I'm confused about why they're suddenly receiving extra arguments.
+35. 
+36. I'm on Python 3.10, installed marshmallow via pip. Not sure if this is a dependency conflict or something? I tried reinstalling from scratch in a fresh virtualenv and still get the same error.
+37. 
+38. As a workaround, I found that adding `**kwargs` to all my method signatures fixes it, but I have dozens of schemas and this feels like a regression rather than something I should have to work around.
+39. 
+40. ## Setup (if needed)
+41. ```bash
+42. docker exec bugbash-9310e80e bash -c "cd /repo && pip install -e '.[dev]'"
+43. ```
+44. 
+45. ## Testing
+46. Files are bind-mounted — edits in /tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo are immediately visible
+47. in the container. No sync step is needed.
+48. ```bash
+49. docker exec bugbash-9310e80e bash -c "cd /repo && python3 -m pytest tests/test_context.py::TestContext::test_context_function tests/test_context.py::TestContext::test_context_method tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_load tests/test_schema.py::TestNestedSchema::test_exclude tests/test_schema.py::TestNestedSchema::test_list_field tests/test_schema.py::TestNestedSchema::test_nested tests/test_schema.py::TestNestedSchema::test_nested_function_field tests/test_schema.py::TestNestedSchema::test_nested_many_fields tests/test_schema.py::TestNestedSchema::test_nested_method_field tests/test_schema.py::TestNestedSchema::test_nested_only tests/test_schema.py::test_as_string tests/test_schema.py::test_can_serialize_time tests/test_schema.py::test_can_serialize_uuid tests/test_schema.py::test_class_variable tests/test_schema.py::test_custom_field tests/test_schema.py::test_datetime_formatted_field tests/test_schema.py::test_datetime_iso_field tests/test_schema.py::test_dump_many tests/test_schema.py::test_dump_returns_a_dict tests/test_schema.py::test_dumping_single_object_with_collection_schema tests/test_schema.py::test_dumps_many tests/test_schema.py::test_dumps_returns_a_string tests/test_schema.py::test_dumps_returns_json tests/test_schema.py::test_email_field tests/test_schema.py::test_exclude_fields tests/test_schema.py::test_exclude_in_init tests/test_schema.py::test_function_field tests/test_schema.py::test_integer_field tests/test_schema.py::test_method_field tests/test_schema.py::test_naive_datetime_field tests/test_schema.py::test_serialize_many tests/test_schema.py::test_serializer_dump tests/test_schema.py::test_serializing_basic_object tests/test_schema.py::test_serializing_dict tests/test_schema.py::test_serializing_generator tests/test_schema.py::test_serializing_none tests/test_schema.py::test_tz_datetime_field tests/test_schema.py::test_url_field tests/test_serialization.py::TestFieldSerialization::test_method_field_does_not_swallow_attribute_error -xvs"
+50. ```
+51. 
+52. ## Workflow
+53. 1. **Explore**: Read and explore the local repo at /tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo.
+54. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+55. 3. **Write a Verification Test**: Write a small focused test that reproduces the bug.
+56.    - The test should FAIL on the current code and PASS after your fix.
+57.    - Run the test to confirm it fails.
+58. 4. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo.
+59. 5. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+60.    docker exec bugbash-9310e80e bash -c "cd /repo && python3 -m pytest tests/test_context.py::TestContext::test_context_function tests/test_context.py::TestContext::test_context_method tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_load tests/test_schema.py::TestNestedSchema::test_exclude tests/test_schema.py::TestNestedSchema::test_list_field tests/test_schema.py::TestNestedSchema::test_nested tests/test_schema.py::TestNestedSchema::test_nested_function_field tests/test_schema.py::TestNestedSchema::test_nested_many_fields tests/test_schema.py::TestNestedSchema::test_nested_method_field tests/test_schema.py::TestNestedSchema::test_nested_only tests/test_schema.py::test_as_string tests/test_schema.py::test_can_serialize_time tests/test_schema.py::test_can_serialize_uuid tests/test_schema.py::test_class_variable tests/test_schema.py::test_custom_field tests/test_schema.py::test_datetime_formatted_field tests/test_schema.py::test_datetime_iso_field tests/test_schema.py::test_dump_many tests/test_schema.py::test_dump_returns_a_dict tests/test_schema.py::test_dumping_single_object_with_collection_schema tests/test_schema.py::test_dumps_many tests/test_schema.py::test_dumps_returns_a_string tests/test_schema.py::test_dumps_returns_json tests/test_schema.py::test_email_field tests/test_schema.py::test_exclude_fields tests/test_schema.py::test_exclude_in_init tests/test_schema.py::test_function_field tests/test_schema.py::test_integer_field tests/test_schema.py::test_method_field tests/test_schema.py::test_naive_datetime_field tests/test_schema.py::test_serialize_many tests/test_schema.py::test_serializer_dump tests/test_schema.py::test_serializing_basic_object tests/test_schema.py::test_serializing_dict tests/test_schema.py::test_serializing_generator tests/test_schema.py::test_serializing_none tests/test_schema.py::test_tz_datetime_field tests/test_schema.py::test_url_field tests/test_serialization.py::TestFieldSerialization::test_method_field_does_not_swallow_attribute_error -xvs"
+61. 6. **Iterate** until all tests pass.
+62. 7. **Remove Your Verification Test**: Revert ALL test changes.
+63.    Use `git checkout -- <test_file>` in /tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo to revert each test file.
+64. 8. **Final Patch**: Run `cd /tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo && git diff` to output the final patch
+65.    (bug fix only, no test additions).
+66. 
+67. IMPORTANT:
+68. - Only modify files necessary to fix the bug.
+69. - The verification test is for development only — remove it before the final patch.
+70. - Ensure ALL existing tests still pass.
+71.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 10s</sub>
+
+### ✅ `bash`
+
+**Check worktree state**
+
+$ git --no-pager status --short
+
+```
+?? final_prompt.txt
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 22s</sub>
+
+### 💬 Copilot
+
+I’ve pinned the regression to the `Method` serialization path and am tracing the argument flow now.
+
+---
+
+<sub>⏱️ 22s</sub>
+
+### ✅ `sql`
+
+**Advance todo status**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "description": "Advance todo status",
+  "query": "INSERT OR REPLACE INTO todos (id, title, description, status) VALUES ('investigate-method-regression', 'Investigate Method field regression', 'Inspect Method serialization internals and existing tests to find why field_name is being passed into user serializer methods.', 'in_progress');"
+}
+```
+
+</details>
+
+```
+1 row(s) inserted. Last inserted row ID: 2.
+```
+
+
+---
+
+<sub>⏱️ 22s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/src**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "class Method|field_name|serialize\\(",
+  "path": "/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/src",
+  "output_mode": "content",
+  "glob": "*.py",
+  "n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>7 lines</summary>
+
+```
+Output too large to read at once (23.0 KB). Saved to: /tmp/copilot-tool-output-1776059449685-m9bzwa.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/src/marshmallow/exceptions.py:    :param field_name: Field name to store the error on.
+/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/src/marshmallow/exceptions.py:        field_name: str = SCHEMA,
+/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/src/marshmallow/exceptions.py:        self.field_name = field_name
+/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/src/marshmallow/exceptions.py:        if self.fiel
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 22s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/tests**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "method_field|fields\\.Method|Method\\(",
+  "path": "/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/tests",
+  "output_mode": "content",
+  "glob": "*.py",
+  "n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>22 lines</summary>
+
+```
+/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/tests/test_serialization.py:    def test_method_field_with_method_missing(self):
+/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/tests/test_serialization.py:            bad_field = fields.Method("invalid")
+/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/tests/test_serialization.py:    def test_method_field_passed_serialize_only_is_dump_only(self, user):
+/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/tests/test_serialization.py:        field = fields.Method(serialize="method")
+/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/tests/test_serialization.py:    def test_method_field_passed_deserialize_only_is_load_only(self):
+/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/tests/test_serialization.py:        field = fields.Method(deserialize="somemethod")
+/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/tests/test_serialization.py:    def test_method_field_with_uncallable_attribute(self):
+/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/tests/test_serialization.py:            bad_field = fields.Method("foo")
+/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/tests/test_serialization.py:    def test_method_field_does_not_swallow_attribute_error(self):
+/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/tests/test_serialization.py:            mfield = fields.Method("raise_error")
+/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/tests/test_serialization.py:        m = fields.Method()
+/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/tests/test_deserialization.py:    def test_method_field_deserialization_is_noop_by_default(self):
+/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/tests/test_deserialization.py:            uppername = fields.Method("uppercase_name")
+/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/tests/test_deserialization.py:            uppername = fields.Method("uppercase_name", deserialize="lowercase_name")
+/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/tests/test_deserialization.py:            uppername = fields.Method("uppercase_name", deserialize="lowercase_name")
+/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/tests/test_deserialization.py:    def test_method_field_deserialize_only(self):
+/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/tests/test_deserialization.py:            name = fields.Method(deserialize="lowercase_name")
+/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/tests/test_deserialization.py:            name = fields.Method(
+/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/tests/test_schema.py:def test_method_field(serialized_user):
+/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/tests/test_schema.py:    def test_nested_method_field(self, blog):
+/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/tests/test_context.py:    is_owner = fields.Method("get_is_owner")
+/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/tests/base.py:    is_old: fields.Field = fields.Method("get_is_old")
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 29s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/src/marshmallow/fields.py.**
+
+/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/src/marshmallow/fields.py (lines 180-420)
+
+<details>
+<summary>241 lines</summary>
+
+```
+180.     #  for those fields
+181.     _CHECK_ATTRIBUTE = True
+182. 
+183.     #: Default error messages for various kinds of errors. The keys in this dictionary
+184.     #: are passed to `Field.make_error`. The values are error messages passed to
+185.     #: :exc:`marshmallow.exceptions.ValidationError`.
+186.     default_error_messages: types.ErrorMessages = {
+187.         "required": "Missing data for required field.",
+188.         "null": "Field may not be null.",
+189.         "validator_failed": "Invalid value.",
+190.     }
+191. 
+192.     def __init__(
+193.         self,
+194.         *,
+195.         load_default: typing.Any = missing_,
+196.         dump_default: typing.Any = missing_,
+197.         data_key: str | None = None,
+198.         attribute: str | None = None,
+199.         validate: types.Validator | typing.Iterable[types.Validator] | None = None,
+200.         pre_load: (
+201.             types.PreLoadCallable | typing.Iterable[types.PreLoadCallable] | None
+202.         ) = None,
+203.         post_load: (
+204.             types.PostLoadCallable | typing.Iterable[types.PostLoadCallable] | None
+205.         ) = None,
+206.         required: bool = False,
+207.         allow_none: bool | None = None,
+208.         load_only: bool = False,
+209.         dump_only: bool = False,
+210.         error_messages: types.ErrorMessages | None = None,
+211.         metadata: typing.Mapping[str, typing.Any] | None = None,
+212.     ) -> None:
+213.         self.dump_default = dump_default
+214.         self.load_default = load_default
+215. 
+216.         self.attribute = attribute
+217.         self.data_key = data_key
+218.         self.validate = validate
+219.         self.validators = self._normalize_processors(validate, param="validate")
+220.         self.pre_load = self._normalize_processors(pre_load, param="pre_load")
+221.         self.post_load = self._normalize_processors(post_load, param="post_load")
+222. 
+223.         # If allow_none is None and load_default is None
+224.         # None should be considered valid by default
+225.         self.allow_none = load_default is None if allow_none is None else allow_none
+226.         self.load_only = load_only
+227.         self.dump_only = dump_only
+228.         if required is True and load_default is not missing_:
+229.             raise ValueError("'load_default' must not be set for required fields.")
+230.         self.required = required
+231. 
+232.         metadata = metadata or {}
+233.         self.metadata = metadata
+234.         # Collect default error message from self and parent classes
+235.         messages: types.ErrorMessages = {}
+236.         for cls in reversed(self.__class__.__mro__):
+237.             messages.update(getattr(cls, "default_error_messages", {}))
+238.         messages.update(error_messages or {})
+239.         self.error_messages = messages
+240. 
+241.         self.parent: Field | Schema | None = None
+242.         self.name: str | None = None
+243.         self.root: Schema | None = None
+244. 
+245.     def __repr__(self) -> str:
+246.         return (
+247.             f"<fields.{self.__class__.__name__}(dump_default={self.dump_default!r}, "
+248.             f"attribute={self.attribute!r}, "
+249.             f"validate={self.validate}, required={self.required}, "
+250.             f"load_only={self.load_only}, dump_only={self.dump_only}, "
+251.             f"load_default={self.load_default}, allow_none={self.allow_none}, "
+252.             f"error_messages={self.error_messages})>"
+253.         )
+254. 
+255.     def __deepcopy__(self, memo):
+256.         return copy.copy(self)
+257. 
+258.     def get_value(
+259.         self,
+260.         obj: typing.Any,
+261.         attr: str,
+262.         accessor: (
+263.             typing.Callable[[typing.Any, str, typing.Any], typing.Any] | None
+264.         ) = None,
+265.         default: typing.Any = missing_,
+266.     ) -> _InternalT:
+267.         """Return the value for a given key from an object.
+268. 
+269.         :param obj: The object to get the value from.
+270.         :param attr: The attribute/key in `obj` to get the value from.
+271.         :param accessor: A callable used to retrieve the value of `attr` from
+272.             the object `obj`. Defaults to `marshmallow.utils.get_value`.
+273.         """
+274.         accessor_func = accessor or utils.get_value
+275.         check_key = attr if self.attribute is None else self.attribute
+276.         return accessor_func(obj, check_key, default)
+277. 
+278.     def _validate(self, value: typing.Any) -> None:
+279.         """Perform validation on ``value``. Raise a :exc:`ValidationError` if validation
+280.         does not succeed.
+281.         """
+282.         self._validate_all(value)
+283. 
+284.     @property
+285.     def _validate_all(self) -> typing.Callable[[typing.Any], None]:
+286.         return And(*self.validators)
+287. 
+288.     def make_error(self, key: str, **kwargs) -> ValidationError:
+289.         """Helper method to make a `ValidationError` with an error message
+290.         from ``self.error_messages``.
+291.         """
+292.         try:
+293.             msg = self.error_messages[key]
+294.         except KeyError as error:
+295.             class_name = self.__class__.__name__
+296.             message = (
+297.                 f"ValidationError raised by `{class_name}`, but error key `{key}` does "
+298.                 "not exist in the `error_messages` dictionary."
+299.             )
+300.             raise AssertionError(message) from error
+301.         if isinstance(msg, (str, bytes)):
+302.             msg = msg.format(**kwargs)
+303.         return ValidationError(msg)
+304. 
+305.     def _validate_missing(self, value: typing.Any) -> None:
+306.         """Validate missing values. Raise a :exc:`ValidationError` if
+307.         `value` should be considered missing.
+308.         """
+309.         if value is missing_ and self.required:
+310.             raise self.make_error("required")
+311.         if value is None and not self.allow_none:
+312.             raise self.make_error("null")
+313. 
+314.     def serialize(
+315.         self,
+316.         attr: str,
+317.         obj: typing.Any,
+318.         accessor: (
+319.             typing.Callable[[typing.Any, str, typing.Any], typing.Any] | None
+320.         ) = None,
+321.         **kwargs,
+322.     ):
+323.         """Pulls the value for the given key from the object, applies the
+324.         field's formatting and returns the result.
+325. 
+326.         :param attr: The attribute/key to get from the object.
+327.         :param obj: The object to access the attribute/key from.
+328.         :param accessor: Function used to access values from ``obj``.
+329.         :param kwargs: Field-specific keyword arguments.
+330.         """
+331.         if self._CHECK_ATTRIBUTE:
+332.             value = self.get_value(obj, attr, accessor=accessor)
+333.             if value is missing_:
+334.                 default = self.dump_default
+335.                 value = default() if callable(default) else default
+336.             if value is missing_:
+337.                 return value
+338.         else:
+339.             value = None
+340.         return self._serialize(value, attr, obj, **kwargs)
+341. 
+342.     # If value is None, None may be returned
+343.     @typing.overload
+344.     def deserialize(
+345.         self,
+346.         value: None,
+347.         attr: str | None = None,
+348.         data: typing.Mapping[str, typing.Any] | None = None,
+349.         **kwargs,
+350.     ) -> None | _InternalT: ...
+351. 
+352.     # If value is not None, internal type is returned
+353.     @typing.overload
+354.     def deserialize(
+355.         self,
+356.         value: typing.Any,
+357.         attr: str | None = None,
+358.         data: typing.Mapping[str, typing.Any] | None = None,
+359.         **kwargs,
+360.     ) -> _InternalT: ...
+361. 
+362.     def deserialize(
+363.         self,
+364.         value: typing.Any,
+365.         attr: str | None = None,
+366.         data: typing.Mapping[str, typing.Any] | None = None,
+367.         **kwargs,
+368.     ) -> _InternalT | None:
+369.         """Deserialize ``value``.
+370. 
+371.         :param value: The value to deserialize.
+372.         :param attr: The attribute/key in `data` to deserialize.
+373.         :param data: The raw input data passed to `Schema.load <marshmallow.Schema.load>`.
+374.         :param kwargs: Field-specific keyword arguments.
+375.         :raise ValidationError: If an invalid value is passed or if a required value
+376.             is missing.
+377.         """
+378.         # Validate required fields, deserialize, then validate
+379.         # deserialized value
+380.         self._validate_missing(value)
+381.         if value is missing_:
+382.             _miss = self.load_default
+383.             return _miss() if callable(_miss) else _miss
+384. 
+385.         # Apply pre_load functions
+386.         for func in self.pre_load:
+387.             value = func(value)
+388. 
+389.         if self.allow_none and value is None:
+390.             return None
+391. 
+392.         output = self._deserialize(value, attr, data, **kwargs)
+393.         # Apply validators
+394.         self._validate(output)
+395. 
+396.         # Apply post_load functions
+397.         for func in self.post_load:
+398.             output = func(output)
+399.         return output
+400. 
+401.     # Methods for concrete classes to override.
+402. 
+403.     def _bind_to_schema(self, field_name: str, parent: Schema | Field) -> None:
+404.         """Update field with values from its parent schema. Called by
+405.                 `Schema._bind_field <marshmallow.Schema._bind_field>`.
+406. 
+407.         :param field_name: Field name set in schema.
+408.         :param parent: Parent object.
+409.         """
+410.         self.parent = self.parent or parent
+411.         self.name = self.name or field_name
+412.         self.root = self.root or (
+413.             self.parent.root if isinstance(self.parent, Field) else self.parent
+414.         )
+415. 
+416.     def _serialize(
+417.         self, value: _InternalT | None, attr: str | None, obj: typing.Any, **kwargs
+418.     ) -> typing.Any:
+419.         """Serializes ``value`` to a basic Python datatype. Noop by default.
+420.         Concrete :class:`Field` classes should implement this method.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 29s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/src/marshmallow/fields.py.**
+
+/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/src/marshmallow/fields.py (lines 1870-2050)
+
+<details>
+<summary>181 lines</summary>
+
+```
+1870.     see https://python.readthedocs.io/en/latest/library/ipaddress.html#interface-objects
+1871. 
+1872.     :param exploded: If `True`, serialize ipv6 interface in long form, ie. with groups
+1873.         consisting entirely of zeros included.
+1874.     """
+1875. 
+1876.     default_error_messages = {"invalid_ip_interface": "Not a valid IP interface."}
+1877. 
+1878.     DESERIALIZATION_CLASS: type | None = None
+1879. 
+1880.     def __init__(self, *, exploded: bool = False, **kwargs: Unpack[_BaseFieldKwargs]):
+1881.         super().__init__(**kwargs)
+1882.         self.exploded = exploded
+1883. 
+1884.     def _serialize(self, value, attr, obj, **kwargs) -> str | None:
+1885.         if value is None:
+1886.             return None
+1887.         if self.exploded:
+1888.             return value.exploded
+1889.         return value.compressed
+1890. 
+1891.     def _deserialize(
+1892.         self, value, attr, data, **kwargs
+1893.     ) -> ipaddress.IPv4Interface | ipaddress.IPv6Interface:
+1894.         try:
+1895.             return (self.DESERIALIZATION_CLASS or ipaddress.ip_interface)(
+1896.                 utils.ensure_text_type(value)
+1897.             )
+1898.         except (ValueError, TypeError) as error:
+1899.             raise self.make_error("invalid_ip_interface") from error
+1900. 
+1901. 
+1902. class IPv4Interface(IPInterface):
+1903.     """A IPv4 Network Interface field."""
+1904. 
+1905.     default_error_messages = {"invalid_ip_interface": "Not a valid IPv4 interface."}
+1906. 
+1907.     DESERIALIZATION_CLASS = ipaddress.IPv4Interface
+1908. 
+1909. 
+1910. class IPv6Interface(IPInterface):
+1911.     """A IPv6 Network Interface field."""
+1912. 
+1913.     default_error_messages = {"invalid_ip_interface": "Not a valid IPv6 interface."}
+1914. 
+1915.     DESERIALIZATION_CLASS = ipaddress.IPv6Interface
+1916. 
+1917. 
+1918. _EnumT = typing.TypeVar("_EnumT", bound=EnumType)
+1919. 
+1920. 
+1921. class Enum(Field[_EnumT]):
+1922.     """An Enum field (de)serializing enum members by symbol (name) or by value.
+1923. 
+1924.     :param enum: Enum class
+1925.     :param by_value: Whether to (de)serialize by value or by name,
+1926.         or Field class or instance to use to (de)serialize by value. Defaults to False.
+1927. 
+1928.     If `by_value` is `False` (default), enum members are (de)serialized by symbol (name).
+1929.     If it is `True`, they are (de)serialized by value using `marshmallow.fields.Raw`.
+1930.     If it is a field instance or class, they are (de)serialized by value using this field.
+1931. 
+1932.     .. versionadded:: 3.18.0
+1933.     """
+1934. 
+1935.     default_error_messages = {
+1936.         "unknown": "Must be one of: {choices}.",
+1937.     }
+1938. 
+1939.     def __init__(
+1940.         self,
+1941.         enum: type[_EnumT],
+1942.         *,
+1943.         by_value: bool | Field | type[Field] = False,
+1944.         **kwargs: Unpack[_BaseFieldKwargs],
+1945.     ):
+1946.         super().__init__(**kwargs)
+1947.         self.enum = enum
+1948.         self.by_value = by_value
+1949. 
+1950.         # Serialization by name
+1951.         if by_value is False:
+1952.             self.field: Field = String()
+1953.             self.choices_text = ", ".join(
+1954.                 str(self.field._serialize(m, None, None)) for m in enum.__members__
+1955.             )
+1956.         # Serialization by value
+1957.         else:
+1958.             if by_value is True:
+1959.                 self.field = Raw()
+1960.             else:
+1961.                 try:
+1962.                     self.field = _resolve_field_instance(by_value)
+1963.                 except _FieldInstanceResolutionError as error:
+1964.                     raise ValueError(
+1965.                         '"by_value" must be either a bool or a subclass or instance of '
+1966.                         "marshmallow.fields.Field."
+1967.                     ) from error
+1968.             self.choices_text = ", ".join(
+1969.                 str(self.field._serialize(m.value, None, None)) for m in enum
+1970.             )
+1971. 
+1972.     def _serialize(
+1973.         self, value: _EnumT | None, attr: str | None, obj: typing.Any, **kwargs
+1974.     ) -> typing.Any | None:
+1975.         if value is None:
+1976.             return None
+1977.         if self.by_value:
+1978.             val = value.value
+1979.         else:
+1980.             val = value.name
+1981.         return self.field._serialize(val, attr, obj, **kwargs)
+1982. 
+1983.     def _deserialize(self, value, attr, data, **kwargs) -> _EnumT:
+1984.         if isinstance(value, self.enum):
+1985.             return value
+1986.         val = self.field._deserialize(value, attr, data, **kwargs)
+1987.         if self.by_value:
+1988.             try:
+1989.                 return self.enum(val)
+1990.             except ValueError as error:
+1991.                 raise self.make_error("unknown", choices=self.choices_text) from error
+1992.         try:
+1993.             ret = self.enum[val]
+1994.         except KeyError as error:
+1995.             raise self.make_error("unknown", choices=self.choices_text) from error
+1996.         return ret
+1997. 
+1998. 
+1999. class Method(Field):
+2000.     """A field that takes the value returned by a `Schema <marshmallow.Schema>` method.
+2001. 
+2002.     :param serialize: The name of the Schema method from which
+2003.         to retrieve the value. The method must take an argument ``obj``
+2004.         (in addition to self) that is the object to be serialized.
+2005.     :param deserialize: Optional name of the Schema method for deserializing
+2006.         a value The method must take a single argument ``value``, which is the
+2007.         value to deserialize.
+2008. 
+2009.     .. versionchanged:: 3.0.0
+2010.         Removed ``method_name`` parameter.
+2011.     .. versionchanged:: 4.4.0
+2012.         Serialize methods now receive ``field_name`` as a keyword argument,
+2013.         allowing the same method to be reused across multiple fields with
+2014.         different behavior based on which field is being serialized.
+2015.     """
+2016. 
+2017.     _CHECK_ATTRIBUTE = False
+2018. 
+2019.     def __init__(
+2020.         self,
+2021.         serialize: str | None = None,
+2022.         deserialize: str | None = None,
+2023.         **kwargs: Unpack[_BaseFieldKwargs],  # FIXME: Omit dump_only and load_only
+2024.     ):
+2025.         # Set dump_only and load_only based on arguments
+2026.         kwargs["dump_only"] = bool(serialize) and not bool(deserialize)
+2027.         kwargs["load_only"] = bool(deserialize) and not bool(serialize)
+2028.         super().__init__(**kwargs)
+2029.         self.serialize_method_name = serialize
+2030.         self.deserialize_method_name = deserialize
+2031.         self._serialize_method = None
+2032.         self._deserialize_method = None
+2033. 
+2034.     def _bind_to_schema(self, field_name, parent):
+2035.         if self.serialize_method_name:
+2036.             self._serialize_method = utils.callable_or_raise(
+2037.                 getattr(parent, self.serialize_method_name)
+2038.             )
+2039. 
+2040.         if self.deserialize_method_name:
+2041.             self._deserialize_method = utils.callable_or_raise(
+2042.                 getattr(parent, self.deserialize_method_name)
+2043.             )
+2044. 
+2045.         super()._bind_to_schema(field_name, parent)
+2046. 
+2047.     def _serialize(self, value, attr, obj, **kwargs):
+2048.         if self._serialize_method is not None:
+2049.             return self._serialize_method(obj, field_name=attr)
+2050.         return missing_
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 29s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/tests/test_serialization.py.**
+
+/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/tests/test_serialization.py (lines 1-220)
+
+<details>
+<summary>220 lines</summary>
+
+```
+1. """Tests for field serialization."""
+2. 
+3. import datetime as dt
+4. import decimal
+5. import ipaddress
+6. import itertools
+7. import math
+8. import uuid
+9. from collections import OrderedDict
+10. from typing import NamedTuple
+11. 
+12. import pytest
+13. 
+14. from marshmallow import Schema, fields
+15. from marshmallow import missing as missing_
+16. from tests.base import ALL_FIELDS, DateEnum, GenderEnum, HairColorEnum, User, central
+17. 
+18. 
+19. class Point(NamedTuple):
+20.     x: int
+21.     y: int
+22. 
+23. 
+24. class DateTimeList:
+25.     def __init__(self, dtimes):
+26.         self.dtimes = dtimes
+27. 
+28. 
+29. class IntegerList:
+30.     def __init__(self, ints):
+31.         self.ints = ints
+32. 
+33. 
+34. class DateTimeIntegerTuple:
+35.     def __init__(self, dtime_int):
+36.         self.dtime_int = dtime_int
+37. 
+38. 
+39. class TestFieldSerialization:
+40.     @pytest.fixture
+41.     def user(self):
+42.         return User("Foo", email="foo@bar.com", age=42)
+43. 
+44.     def test_function_field_passed_func(self, user):
+45.         field = fields.Function(lambda obj: obj.name.upper())
+46.         assert field.serialize("key", user) == "FOO"
+47. 
+48.     def test_function_field_passed_serialize_only_is_dump_only(self, user):
+49.         field = fields.Function(serialize=lambda obj: obj.name.upper())
+50.         assert field.dump_only is True
+51. 
+52.     def test_function_field_passed_deserialize_and_serialize_is_not_dump_only(self):
+53.         field = fields.Function(
+54.             serialize=lambda val: val.lower(), deserialize=lambda val: val.upper()
+55.         )
+56.         assert field.dump_only is False
+57. 
+58.     def test_function_field_passed_serialize(self, user):
+59.         field = fields.Function(serialize=lambda obj: obj.name.upper())
+60.         assert field.serialize("key", user) == "FOO"
+61. 
+62.     # https://github.com/marshmallow-code/marshmallow/issues/395
+63.     def test_function_field_does_not_swallow_attribute_error(self, user):
+64.         def raise_error(obj):
+65.             raise AttributeError
+66. 
+67.         field = fields.Function(serialize=raise_error)
+68.         with pytest.raises(AttributeError):
+69.             field.serialize("key", user)
+70. 
+71.     def test_serialize_with_load_only_param(self):
+72.         class AliasingUserSerializer(Schema):
+73.             name = fields.String()
+74.             years = fields.Integer(load_only=True)
+75.             size = fields.Integer(dump_only=True, load_only=True)
+76.             nicknames = fields.List(fields.Str(), load_only=True)
+77. 
+78.         data = {
+79.             "name": "Mick",
+80.             "years": "42",
+81.             "size": "12",
+82.             "nicknames": ["Your Majesty", "Brenda"],
+83.         }
+84.         result = AliasingUserSerializer().dump(data)
+85.         assert result["name"] == "Mick"
+86.         assert "years" not in result
+87.         assert "size" not in result
+88.         assert "nicknames" not in result
+89. 
+90.     def test_function_field_load_only(self):
+91.         field = fields.Function(deserialize=lambda obj: None)
+92.         assert field.load_only
+93. 
+94.     def test_function_field_passed_uncallable_object(self):
+95.         with pytest.raises(TypeError):
+96.             fields.Function("uncallable")  # type: ignore[arg-type]
+97. 
+98.     def test_integer_field(self, user):
+99.         field = fields.Integer()
+100.         assert field.serialize("age", user) == 42
+101. 
+102.     def test_integer_as_string_field(self, user):
+103.         field = fields.Integer(as_string=True)
+104.         assert field.serialize("age", user) == "42"
+105. 
+106.     def test_integer_field_default(self, user):
+107.         user.age = None
+108.         field = fields.Integer(dump_default=0)
+109.         assert field.serialize("age", user) is None
+110.         # missing
+111.         assert field.serialize("age", {}) == 0
+112. 
+113.     def test_integer_field_default_set_to_none(self, user):
+114.         user.age = None
+115.         field = fields.Integer(dump_default=None)
+116.         assert field.serialize("age", user) is None
+117. 
+118.     def test_uuid_field(self, user):
+119.         user.uuid1 = uuid.UUID("12345678123456781234567812345678")
+120.         user.uuid2 = None
+121. 
+122.         field = fields.UUID()
+123.         assert isinstance(field.serialize("uuid1", user), str)
+124.         assert field.serialize("uuid1", user) == "12345678-1234-5678-1234-567812345678"
+125.         assert field.serialize("uuid2", user) is None
+126. 
+127.     def test_ip_address_field(self, user):
+128.         ipv4_string = "192.168.0.1"
+129.         ipv6_string = "ffff::ffff"
+130.         ipv6_exploded_string = ipaddress.ip_address("ffff::ffff").exploded
+131. 
+132.         user.ipv4 = ipaddress.ip_address(ipv4_string)
+133.         user.ipv6 = ipaddress.ip_address(ipv6_string)
+134.         user.empty_ip = None
+135. 
+136.         field_compressed = fields.IP()
+137.         assert isinstance(field_compressed.serialize("ipv4", user), str)
+138.         assert field_compressed.serialize("ipv4", user) == ipv4_string
+139.         assert isinstance(field_compressed.serialize("ipv6", user), str)
+140.         assert field_compressed.serialize("ipv6", user) == ipv6_string
+141.         assert field_compressed.serialize("empty_ip", user) is None
+142. 
+143.         field_exploded = fields.IP(exploded=True)
+144.         assert isinstance(field_exploded.serialize("ipv6", user), str)
+145.         assert field_exploded.serialize("ipv6", user) == ipv6_exploded_string
+146. 
+147.     def test_ipv4_address_field(self, user):
+148.         ipv4_string = "192.168.0.1"
+149. 
+150.         user.ipv4 = ipaddress.ip_address(ipv4_string)
+151.         user.empty_ip = None
+152. 
+153.         field = fields.IPv4()
+154.         assert isinstance(field.serialize("ipv4", user), str)
+155.         assert field.serialize("ipv4", user) == ipv4_string
+156.         assert field.serialize("empty_ip", user) is None
+157. 
+158.     def test_ipv6_address_field(self, user):
+159.         ipv6_string = "ffff::ffff"
+160.         ipv6_exploded_string = ipaddress.ip_address("ffff::ffff").exploded
+161. 
+162.         user.ipv6 = ipaddress.ip_address(ipv6_string)
+163.         user.empty_ip = None
+164. 
+165.         field_compressed = fields.IPv6()
+166.         assert isinstance(field_compressed.serialize("ipv6", user), str)
+167.         assert field_compressed.serialize("ipv6", user) == ipv6_string
+168.         assert field_compressed.serialize("empty_ip", user) is None
+169. 
+170.         field_exploded = fields.IPv6(exploded=True)
+171.         assert isinstance(field_exploded.serialize("ipv6", user), str)
+172.         assert field_exploded.serialize("ipv6", user) == ipv6_exploded_string
+173. 
+174.     def test_ip_interface_field(self, user):
+175.         ipv4interface_string = "192.168.0.1/24"
+176.         ipv6interface_string = "ffff::ffff/128"
+177.         ipv6interface_exploded_string = ipaddress.ip_interface(
+178.             "ffff::ffff/128"
+179.         ).exploded
+180. 
+181.         user.ipv4interface = ipaddress.ip_interface(ipv4interface_string)
+182.         user.ipv6interface = ipaddress.ip_interface(ipv6interface_string)
+183.         user.empty_ipinterface = None
+184. 
+185.         field_compressed = fields.IPInterface()
+186.         assert isinstance(field_compressed.serialize("ipv4interface", user), str)
+187.         assert field_compressed.serialize("ipv4interface", user) == ipv4interface_string
+188.         assert isinstance(field_compressed.serialize("ipv6interface", user), str)
+189.         assert field_compressed.serialize("ipv6interface", user) == ipv6interface_string
+190.         assert field_compressed.serialize("empty_ipinterface", user) is None
+191. 
+192.         field_exploded = fields.IPInterface(exploded=True)
+193.         assert isinstance(field_exploded.serialize("ipv6interface", user), str)
+194.         assert (
+195.             field_exploded.serialize("ipv6interface", user)
+196.             == ipv6interface_exploded_string
+197.         )
+198. 
+199.     def test_ipv4_interface_field(self, user):
+200.         ipv4interface_string = "192.168.0.1/24"
+201. 
+202.         user.ipv4interface = ipaddress.ip_interface(ipv4interface_string)
+203.         user.empty_ipinterface = None
+204. 
+205.         field = fields.IPv4Interface()
+206.         assert isinstance(field.serialize("ipv4interface", user), str)
+207.         assert field.serialize("ipv4interface", user) == ipv4interface_string
+208.         assert field.serialize("empty_ipinterface", user) is None
+209. 
+210.     def test_ipv6_interface_field(self, user):
+211.         ipv6interface_string = "ffff::ffff/128"
+212.         ipv6interface_exploded_string = ipaddress.ip_interface(
+213.             "ffff::ffff/128"
+214.         ).exploded
+215. 
+216.         user.ipv6interface = ipaddress.ip_interface(ipv6interface_string)
+217.         user.empty_ipinterface = None
+218. 
+219.         field_compressed = fields.IPv6Interface()
+220.         assert isinstance(field_compressed.serialize("ipv6interface", user), str)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 29s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/tests/test_schema.py.**
+
+/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/tests/test_schema.py (lines 1-220)
+
+<details>
+<summary>220 lines</summary>
+
+```
+1. import datetime as dt
+2. import math
+3. import random
+4. from collections import OrderedDict
+5. from typing import NamedTuple, cast
+6. 
+7. import pytest
+8. import simplejson as json
+9. 
+10. from marshmallow import (
+11.     EXCLUDE,
+12.     INCLUDE,
+13.     RAISE,
+14.     Schema,
+15.     class_registry,
+16.     fields,
+17.     validate,
+18.     validates,
+19.     validates_schema,
+20. )
+21. from marshmallow.exceptions import (
+22.     RegistryError,
+23.     StringNotCollectionError,
+24.     ValidationError,
+25. )
+26. from tests.base import (
+27.     Blog,
+28.     BlogOnlySchema,
+29.     BlogSchema,
+30.     BlogSchemaExclude,
+31.     ExtendedUserSchema,
+32.     User,
+33.     UserExcludeSchema,
+34.     UserFloatStringSchema,
+35.     UserIntSchema,
+36.     UserRelativeUrlSchema,
+37.     UserSchema,
+38.     mockjson,
+39. )
+40. 
+41. random.seed(1)
+42. 
+43. 
+44. def test_serializing_basic_object(user):
+45.     s = UserSchema()
+46.     data = s.dump(user)
+47.     assert data["name"] == user.name
+48.     assert math.isclose(data["age"], 42.3)
+49.     assert data["registered"]
+50. 
+51. 
+52. def test_serializer_dump(user):
+53.     s = UserSchema()
+54.     result = s.dump(user)
+55.     assert result["name"] == user.name
+56. 
+57. 
+58. def test_load_resets_errors():
+59.     class MySchema(Schema):
+60.         email = fields.Email()
+61. 
+62.     schema = MySchema()
+63.     with pytest.raises(ValidationError) as excinfo:
+64.         schema.load({"name": "Joe", "email": "notvalid"})
+65.     errors = excinfo.value.messages
+66.     assert len(errors["email"]) == 1
+67.     assert "Not a valid email address." in errors["email"][0]
+68.     with pytest.raises(ValidationError) as excinfo:
+69.         schema.load({"name": "Joe", "email": "__invalid"})
+70.     errors = excinfo.value.messages
+71.     assert len(errors["email"]) == 1
+72.     assert "Not a valid email address." in errors["email"][0]
+73. 
+74. 
+75. def test_load_validation_error_stores_input_data_and_valid_data():
+76.     def validator(val):
+77.         raise ValidationError("oops")
+78. 
+79.     class MySchema(Schema):
+80.         always_valid = fields.DateTime()
+81.         always_invalid = fields.Raw(validate=[validator])
+82. 
+83.     schema = MySchema()
+84.     input_data = {
+85.         "always_valid": dt.datetime.now(dt.timezone.utc).isoformat(),
+86.         "always_invalid": 24,
+87.     }
+88.     with pytest.raises(ValidationError) as excinfo:
+89.         schema.load(input_data)
+90.     err = excinfo.value
+91.     # err.data is the raw input data
+92.     assert err.data == input_data
+93.     assert isinstance(err.valid_data, dict)
+94.     assert "always_valid" in err.valid_data
+95.     # err.valid_data contains valid, deserialized data
+96.     assert isinstance(err.valid_data["always_valid"], dt.datetime)
+97.     # excludes invalid data
+98.     assert "always_invalid" not in err.valid_data
+99. 
+100. 
+101. def test_load_resets_error_fields():
+102.     class MySchema(Schema):
+103.         email = fields.Email()
+104.         name = fields.Str()
+105. 
+106.     schema = MySchema()
+107.     with pytest.raises(ValidationError) as excinfo:
+108.         schema.load({"name": "Joe", "email": "not-valid"})
+109.     exc = excinfo.value
+110.     assert isinstance(exc.messages, dict)
+111.     assert len(exc.messages.keys()) == 1
+112. 
+113.     with pytest.raises(ValidationError) as excinfo:
+114.         schema.load({"name": 12, "email": "mick@stones.com"})
+115.     exc = excinfo.value
+116. 
+117. 
+118. def test_errored_fields_do_not_appear_in_output():
+119.     class MyField(fields.Field[int]):
+120.         # Make sure validation fails during serialization
+121.         def _serialize(self, value, attr, obj, **kwargs):
+122.             raise ValidationError("oops")
+123. 
+124.     def validator(val):
+125.         raise ValidationError("oops")
+126. 
+127.     class MySchema(Schema):
+128.         foo = MyField(validate=validator)
+129. 
+130.     sch = MySchema()
+131.     with pytest.raises(ValidationError) as excinfo:
+132.         sch.load({"foo": 2})
+133.     data, errors = excinfo.value.valid_data, excinfo.value.messages
+134. 
+135.     assert "foo" in errors
+136.     assert isinstance(data, dict)
+137.     assert "foo" not in data
+138. 
+139. 
+140. def test_load_many_stores_error_indices():
+141.     s = UserSchema()
+142.     data = [
+143.         {"name": "Mick", "email": "mick@stones.com"},
+144.         {"name": "Keith", "email": "invalid-email", "homepage": "invalid-homepage"},
+145.     ]
+146.     with pytest.raises(ValidationError) as excinfo:
+147.         s.load(data, many=True)
+148.     errors = excinfo.value.messages
+149.     assert 0 not in errors
+150.     assert 1 in errors
+151.     assert "email" in errors[1]
+152.     assert "homepage" in errors[1]
+153. 
+154. 
+155. def test_dump_many():
+156.     s = UserSchema()
+157.     u1, u2 = User("Mick"), User("Keith")
+158.     data = s.dump([u1, u2], many=True)
+159.     assert len(data) == 2
+160.     assert data[0] == s.dump(u1)
+161. 
+162. 
+163. def test_multiple_errors_can_be_stored_for_a_given_index():
+164.     class MySchema(Schema):
+165.         foo = fields.Str(validate=validate.Length(min=4))
+166.         bar = fields.Int(validate=validate.Range(min=4))
+167. 
+168.     sch = MySchema()
+169.     valid = {"foo": "loll", "bar": 42}
+170.     invalid = {"foo": "lol", "bar": 3}
+171.     errors = sch.validate([valid, invalid], many=True)
+172. 
+173.     assert 1 in errors
+174.     assert len(errors[1]) == 2
+175.     assert "foo" in errors[1]
+176.     assert "bar" in errors[1]
+177. 
+178. 
+179. def test_dump_returns_a_dict(user):
+180.     s = UserSchema()
+181.     result = s.dump(user)
+182.     assert type(result) is dict
+183. 
+184. 
+185. def test_dumps_returns_a_string(user):
+186.     s = UserSchema()
+187.     result = s.dumps(user)
+188.     assert type(result) is str
+189. 
+190. 
+191. def test_dumping_single_object_with_collection_schema(user):
+192.     s = UserSchema(many=True)
+193.     result = s.dump(user, many=False)
+194.     assert type(result) is dict
+195.     assert result == UserSchema().dump(user)
+196. 
+197. 
+198. def test_loading_single_object_with_collection_schema():
+199.     s = UserSchema(many=True)
+200.     in_data = {"name": "Mick", "email": "mick@stones.com"}
+201.     result = s.load(in_data, many=False)
+202.     assert type(result) is User
+203.     assert result.name == UserSchema().load(in_data).name
+204. 
+205. 
+206. def test_dumps_many():
+207.     s = UserSchema()
+208.     u1, u2 = User("Mick"), User("Keith")
+209.     json_result = s.dumps([u1, u2], many=True)
+210.     data = json.loads(json_result)
+211.     assert len(data) == 2
+212.     assert data[0] == s.dump(u1)
+213. 
+214. 
+215. def test_load_returns_an_object():
+216.     s = UserSchema()
+217.     result = s.load({"name": "Monty"})
+218.     assert type(result) is User
+219. 
+220.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 40s</sub>
+
+### 💬 Copilot
+
+I found the culprit: `Method` now always injects `field_name`, which breaks the long-standing `def method(self, obj)` form. I’m patching it compatibly.
+
+---
+
+<sub>⏱️ 40s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/src/marshmallow**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "class Function|inspect\\.signature|signature\\(",
+  "path": "/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/src/marshmallow",
+  "output_mode": "content",
+  "glob": "*.py",
+  "n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+```
+/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/src/marshmallow/fields.py:class Function(Field):
+```
+
+
+---
+
+<sub>⏱️ 40s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/src/marshmallow/fields.py.**
+
+/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/src/marshmallow/fields.py (lines 2050-2140)
+
+<details>
+<summary>91 lines</summary>
+
+````
+2050.         return missing_
+2051. 
+2052.     def _deserialize(self, value, attr, data, **kwargs):
+2053.         if self._deserialize_method is not None:
+2054.             return self._deserialize_method(value)
+2055.         return value
+2056. 
+2057. 
+2058. class Function(Field):
+2059.     """A field that takes the value returned by a function.
+2060. 
+2061.     :param serialize: A callable from which to retrieve the value.
+2062.         The function must take a single argument ``obj`` which is the object
+2063.         to be serialized.
+2064.         If no callable is provided then the ```load_only``` flag will be set
+2065.         to True.
+2066.     :param deserialize: A callable from which to retrieve the value.
+2067.         The function must take a single argument ``value`` which is the value
+2068.         to be deserialized.
+2069.         If no callable is provided then ```value``` will be passed through
+2070.         unchanged.
+2071. 
+2072.     .. versionchanged:: 3.0.0a1
+2073.         Removed ``func`` parameter.
+2074. 
+2075.     .. versionchanged:: 4.0.0
+2076.         Don't pass context to serialization and deserialization functions.
+2077.     """
+2078. 
+2079.     _CHECK_ATTRIBUTE = False
+2080. 
+2081.     def __init__(
+2082.         self,
+2083.         serialize: (
+2084.             typing.Callable[[typing.Any], typing.Any]
+2085.             | typing.Callable[[typing.Any, dict], typing.Any]
+2086.             | None
+2087.         ) = None,
+2088.         deserialize: (
+2089.             typing.Callable[[typing.Any], typing.Any]
+2090.             | typing.Callable[[typing.Any, dict], typing.Any]
+2091.             | None
+2092.         ) = None,
+2093.         **kwargs: Unpack[_BaseFieldKwargs],  # FIXME: Omit dump_only and load_only
+2094.     ):
+2095.         # Set dump_only and load_only based on arguments
+2096.         kwargs["dump_only"] = bool(serialize) and not bool(deserialize)
+2097.         kwargs["load_only"] = bool(deserialize) and not bool(serialize)
+2098.         super().__init__(**kwargs)
+2099.         self.serialize_func = serialize and utils.callable_or_raise(serialize)
+2100.         self.deserialize_func = deserialize and utils.callable_or_raise(deserialize)
+2101. 
+2102.     def _serialize(self, value, attr, obj, **kwargs):
+2103.         return self.serialize_func(obj)
+2104. 
+2105.     def _deserialize(self, value, attr, data, **kwargs):
+2106.         if self.deserialize_func:
+2107.             return self.deserialize_func(value)
+2108.         return value
+2109. 
+2110. 
+2111. _ContantT = typing.TypeVar("_ContantT")
+2112. 
+2113. 
+2114. class Constant(Field[_ContantT]):
+2115.     """A field that (de)serializes to a preset constant.  If you only want the
+2116.     constant added for serialization or deserialization, you should use
+2117.     ``dump_only=True`` or ``load_only=True`` respectively.
+2118. 
+2119.     :param constant: The constant to return for the field attribute.
+2120.     """
+2121. 
+2122.     _CHECK_ATTRIBUTE = False
+2123. 
+2124.     def __init__(self, constant: _ContantT, **kwargs: Unpack[_BaseFieldKwargs]):
+2125.         super().__init__(**kwargs)
+2126.         self.constant = constant
+2127.         self.load_default = constant
+2128.         self.dump_default = constant
+2129.         # If allow_none was not explicitly provided and the constant is None,
+2130.         # None should be considered valid (mirrors Field.__init__ logic).
+2131.         if kwargs.get("allow_none") is None and constant is None:
+2132.             self.allow_none = True
+2133. 
+2134.     def _validate_missing(self, value):
+2135.         # Omit check for value is missing_
+2136.         # Below is just a paranoid check
+2137.         if value is None and not self.allow_none:
+2138.             raise self.make_error("null")
+2139. 
+2140.     def _serialize(self, value, *args, **kwargs) -> _ContantT:
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 41s</sub>
+
+### ✅ `bash`
+
+**Run relevant baseline tests**
+
+$ cd /tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo && docker exec bugbash-9310e80e bash -lc "cd /repo && python3 -m pytest tests/test_schema.py::test_method_field tests/test_serialization.py::TestFieldSerialization::test_method_field_does_not_swallow_attribute_error -xvs"
+
+<details>
+<summary>34 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 2 items
+
+tests/test_schema.py::test_method_field ERROR
+
+==================================== ERRORS ====================================
+_____________________ ERROR at setup of test_method_field ______________________
+
+user = <User Monty>
+
+    @pytest.fixture
+    def serialized_user(user):
+>       return UserSchema().dump(user)
+
+tests/conftest.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/marshmallow/schema.py:572: in dump
+    result = self._serialize(processed_obj, many=many)
+src/marshmallow/schema.py:541: in _serialize
+    value = field_obj.serialize(attr_name, obj, accessor=self.get_attribute)
+src/marshmallow/fields.py:340: in serialize
+    return self._serialize(value, attr, obj, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fields.Method(dump_default=<marshmallow.missing>, attribute=None, validate=None, required=False, load_only=False, dum...equired': 'Missing data for required field.', 'null': 'Field may not be null.', 'validator_failed': 'Invalid value.'})>
+value = None, attr = 'is_old', obj = <User Monty>, kwargs = {}
+
+    def _serialize(self, value, attr, obj, **kwargs):
+        if self._serialize_method is not None:
+>           return self._serialize_method(obj, field_name=attr)
+E           TypeError: UserSchema.get_is_old() got an unexpected keyword argument 'field_name'
+
+src/marshmallow/fields.py:2049: TypeError
+=========================== short test summary info ============================
+ERROR tests/test_schema.py::test_method_field - TypeError: UserSchema.get_is_...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+=============================== 1 error in 0.54s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 3s</sub>
+
+### ✅ `sql`
+
+**Start repro work**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "description": "Start repro work",
+  "query": "INSERT OR REPLACE INTO todos (id, title, description, status) VALUES ('add-repro-test', 'Add temporary repro test', 'Add a focused regression test showing Method fields should still work with a serializer method that only accepts obj.', 'in_progress');"
+}
+```
+
+</details>
+
+```
+1 row(s) inserted. Last inserted row ID: 3.
+```
+
+
+---
+
+<sub>⏱️ 1m 3s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/tests/test_serialization.py.**
+
+/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/tests/test_serialization.py (lines 220-380)
+
+<details>
+<summary>161 lines</summary>
+
+```
+220.         assert isinstance(field_compressed.serialize("ipv6interface", user), str)
+221.         assert field_compressed.serialize("ipv6interface", user) == ipv6interface_string
+222.         assert field_compressed.serialize("empty_ipinterface", user) is None
+223. 
+224.         field_exploded = fields.IPv6Interface(exploded=True)
+225.         assert isinstance(field_exploded.serialize("ipv6interface", user), str)
+226.         assert (
+227.             field_exploded.serialize("ipv6interface", user)
+228.             == ipv6interface_exploded_string
+229.         )
+230. 
+231.     def test_enum_field_by_symbol_serialization(self, user):
+232.         user.sex = GenderEnum.male
+233.         field = fields.Enum(GenderEnum)
+234.         assert field.serialize("sex", user) == "male"
+235. 
+236.     def test_enum_field_by_value_true_serialization(self, user):
+237.         user.hair_color = HairColorEnum.black
+238.         field = fields.Enum(HairColorEnum, by_value=True)
+239.         assert field.serialize("hair_color", user) == "black hair"
+240.         user.sex = GenderEnum.male
+241.         field2 = fields.Enum(GenderEnum, by_value=True)
+242.         assert field2.serialize("sex", user) == 1
+243.         user.some_date = DateEnum.date_1
+244. 
+245.     def test_enum_field_by_value_field_serialization(self, user):
+246.         user.hair_color = HairColorEnum.black
+247.         field = fields.Enum(HairColorEnum, by_value=fields.String)
+248.         assert field.serialize("hair_color", user) == "black hair"
+249.         user.sex = GenderEnum.male
+250.         field2 = fields.Enum(GenderEnum, by_value=fields.Integer)
+251.         assert field2.serialize("sex", user) == 1
+252.         user.some_date = DateEnum.date_1
+253.         field3 = fields.Enum(DateEnum, by_value=fields.Date(format="%d/%m/%Y"))
+254.         assert field3.serialize("some_date", user) == "29/02/2004"
+255. 
+256.     def test_decimal_field(self, user):
+257.         user.m1 = 12
+258.         user.m2 = "12.355"
+259.         user.m3 = decimal.Decimal(1)
+260.         user.m4 = None
+261. 
+262.         field = fields.Decimal()
+263.         assert isinstance(field.serialize("m1", user), decimal.Decimal)
+264.         assert field.serialize("m1", user) == decimal.Decimal(12)
+265.         assert isinstance(field.serialize("m2", user), decimal.Decimal)
+266.         assert field.serialize("m2", user) == decimal.Decimal("12.355")
+267.         assert isinstance(field.serialize("m3", user), decimal.Decimal)
+268.         assert field.serialize("m3", user) == decimal.Decimal(1)
+269.         assert field.serialize("m4", user) is None
+270. 
+271.         field = fields.Decimal(1)
+272.         assert isinstance(field.serialize("m1", user), decimal.Decimal)
+273.         assert field.serialize("m1", user) == decimal.Decimal(12)
+274.         assert isinstance(field.serialize("m2", user), decimal.Decimal)
+275.         assert field.serialize("m2", user) == decimal.Decimal("12.4")
+276.         assert isinstance(field.serialize("m3", user), decimal.Decimal)
+277.         assert field.serialize("m3", user) == decimal.Decimal(1)
+278.         assert field.serialize("m4", user) is None
+279. 
+280.         field = fields.Decimal(1, decimal.ROUND_DOWN)
+281.         assert isinstance(field.serialize("m1", user), decimal.Decimal)
+282.         assert field.serialize("m1", user) == decimal.Decimal(12)
+283.         assert isinstance(field.serialize("m2", user), decimal.Decimal)
+284.         assert field.serialize("m2", user) == decimal.Decimal("12.3")
+285.         assert isinstance(field.serialize("m3", user), decimal.Decimal)
+286.         assert field.serialize("m3", user) == decimal.Decimal(1)
+287.         assert field.serialize("m4", user) is None
+288. 
+289.     def test_decimal_field_string(self, user):
+290.         user.m1 = 12
+291.         user.m2 = "12.355"
+292.         user.m3 = decimal.Decimal(1)
+293.         user.m4 = None
+294. 
+295.         field = fields.Decimal(as_string=True)
+296.         assert isinstance(field.serialize("m1", user), str)
+297.         assert field.serialize("m1", user) == "12"
+298.         assert isinstance(field.serialize("m2", user), str)
+299.         assert field.serialize("m2", user) == "12.355"
+300.         assert isinstance(field.serialize("m3", user), str)
+301.         assert field.serialize("m3", user) == "1"
+302.         assert field.serialize("m4", user) is None
+303. 
+304.         field = fields.Decimal(1, as_string=True)
+305.         assert isinstance(field.serialize("m1", user), str)
+306.         assert field.serialize("m1", user) == "12.0"
+307.         assert isinstance(field.serialize("m2", user), str)
+308.         assert field.serialize("m2", user) == "12.4"
+309.         assert isinstance(field.serialize("m3", user), str)
+310.         assert field.serialize("m3", user) == "1.0"
+311.         assert field.serialize("m4", user) is None
+312. 
+313.         field = fields.Decimal(1, decimal.ROUND_DOWN, as_string=True)
+314.         assert isinstance(field.serialize("m1", user), str)
+315.         assert field.serialize("m1", user) == "12.0"
+316.         assert isinstance(field.serialize("m2", user), str)
+317.         assert field.serialize("m2", user) == "12.3"
+318.         assert isinstance(field.serialize("m3", user), str)
+319.         assert field.serialize("m3", user) == "1.0"
+320.         assert field.serialize("m4", user) is None
+321. 
+322.     def test_decimal_field_special_values(self, user):
+323.         user.m1 = "-NaN"
+324.         user.m2 = "NaN"
+325.         user.m3 = "-sNaN"
+326.         user.m4 = "sNaN"
+327.         user.m5 = "-Infinity"
+328.         user.m6 = "Infinity"
+329.         user.m7 = "-0"
+330. 
+331.         field = fields.Decimal(places=2, allow_nan=True)
+332. 
+333.         m1s = field.serialize("m1", user)
+334.         assert isinstance(m1s, decimal.Decimal)
+335.         assert m1s.is_qnan()
+336.         assert not m1s.is_signed()
+337. 
+338.         m2s = field.serialize("m2", user)
+339.         assert isinstance(m2s, decimal.Decimal)
+340.         assert m2s.is_qnan()
+341.         assert not m2s.is_signed()
+342. 
+343.         m3s = field.serialize("m3", user)
+344.         assert isinstance(m3s, decimal.Decimal)
+345.         assert m3s.is_qnan()
+346.         assert not m3s.is_signed()
+347. 
+348.         m4s = field.serialize("m4", user)
+349.         assert isinstance(m4s, decimal.Decimal)
+350.         assert m4s.is_qnan()
+351.         assert not m4s.is_signed()
+352. 
+353.         m5s = field.serialize("m5", user)
+354.         assert isinstance(m5s, decimal.Decimal)
+355.         assert m5s.is_infinite()
+356.         assert m5s.is_signed()
+357. 
+358.         m6s = field.serialize("m6", user)
+359.         assert isinstance(m6s, decimal.Decimal)
+360.         assert m6s.is_infinite()
+361.         assert not m6s.is_signed()
+362. 
+363.         m7s = field.serialize("m7", user)
+364.         assert isinstance(m7s, decimal.Decimal)
+365.         assert m7s.is_zero()
+366.         assert m7s.is_signed()
+367. 
+368.         field = fields.Decimal(as_string=True, allow_nan=True)
+369. 
+370.         m2s = field.serialize("m2", user)
+371.         assert isinstance(m2s, str)
+372.         assert m2s == user.m2
+373. 
+374.         m5s = field.serialize("m5", user)
+375.         assert isinstance(m5s, str)
+376.         assert m5s == user.m5
+377. 
+378.         m6s = field.serialize("m6", user)
+379.         assert isinstance(m6s, str)
+380.         assert m6s == user.m6
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 3s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/tests/base.py.**
+
+/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/tests/base.py (lines 1-220)
+
+<details>
+<summary>220 lines</summary>
+
+```
+1. """Test utilities and fixtures."""
+2. 
+3. import datetime as dt
+4. import functools
+5. import typing
+6. import uuid
+7. from enum import Enum, IntEnum
+8. from zoneinfo import ZoneInfo
+9. 
+10. import simplejson
+11. 
+12. from marshmallow import Schema, fields, missing, post_load, validate
+13. from marshmallow.exceptions import ValidationError
+14. 
+15. central = ZoneInfo("America/Chicago")
+16. 
+17. 
+18. class GenderEnum(IntEnum):
+19.     male = 1
+20.     female = 2
+21.     non_binary = 3
+22. 
+23. 
+24. class HairColorEnum(Enum):
+25.     black = "black hair"
+26.     brown = "brown hair"
+27.     blond = "blond hair"
+28.     red = "red hair"
+29. 
+30. 
+31. class DateEnum(Enum):
+32.     date_1 = dt.date(2004, 2, 29)
+33.     date_2 = dt.date(2008, 2, 29)
+34.     date_3 = dt.date(2012, 2, 29)
+35. 
+36. 
+37. ALL_FIELDS = [
+38.     fields.String,
+39.     fields.Integer,
+40.     fields.Boolean,
+41.     fields.Float,
+42.     fields.DateTime,
+43.     fields.Time,
+44.     fields.Date,
+45.     fields.TimeDelta,
+46.     fields.Dict,
+47.     fields.Url,
+48.     fields.Email,
+49.     fields.UUID,
+50.     fields.Decimal,
+51.     fields.IP,
+52.     fields.IPv4,
+53.     fields.IPv6,
+54.     fields.IPInterface,
+55.     fields.IPv4Interface,
+56.     fields.IPv6Interface,
+57.     functools.partial(fields.Enum, GenderEnum),
+58.     functools.partial(fields.Enum, HairColorEnum, by_value=fields.String),
+59.     functools.partial(fields.Enum, GenderEnum, by_value=fields.Integer),
+60. ]
+61. 
+62. 
+63. ##### Custom asserts #####
+64. 
+65. 
+66. def assert_date_equal(d1: dt.date, d2: dt.date) -> None:
+67.     assert d1.year == d2.year
+68.     assert d1.month == d2.month
+69.     assert d1.day == d2.day
+70. 
+71. 
+72. def assert_time_equal(t1: dt.time, t2: dt.time) -> None:
+73.     assert t1.hour == t2.hour
+74.     assert t1.minute == t2.minute
+75.     assert t1.second == t2.second
+76.     assert t1.microsecond == t2.microsecond
+77. 
+78. 
+79. ##### Validation #####
+80. 
+81. 
+82. def predicate(
+83.     func: typing.Callable[[typing.Any], bool],
+84. ) -> typing.Callable[[typing.Any], None]:
+85.     def validate(value: typing.Any) -> None:
+86.         if func(value) is False:
+87.             raise ValidationError("Invalid value.")
+88. 
+89.     return validate
+90. 
+91. 
+92. ##### Models #####
+93. 
+94. 
+95. class User:
+96.     SPECIES = "Homo sapiens"
+97. 
+98.     def __init__(
+99.         self,
+100.         name,
+101.         *,
+102.         age=0,
+103.         id_=None,
+104.         homepage=None,
+105.         email=None,
+106.         registered=True,
+107.         time_registered=None,
+108.         birthdate=None,
+109.         birthtime=None,
+110.         balance=100,
+111.         sex=GenderEnum.male,
+112.         hair_color=HairColorEnum.black,
+113.         employer=None,
+114.         various_data=None,
+115.     ):
+116.         self.name = name
+117.         self.age = age
+118.         # A naive datetime
+119.         self.created = dt.datetime(2013, 11, 10, 14, 20, 58)
+120.         # A TZ-aware datetime
+121.         self.updated = dt.datetime(2013, 11, 10, 14, 20, 58, tzinfo=central)
+122.         self.id = id_
+123.         self.homepage = homepage
+124.         self.email = email
+125.         self.balance = balance
+126.         self.registered = registered
+127.         self.hair_colors = list(HairColorEnum.__members__)
+128.         self.sex_choices = list(GenderEnum.__members__)
+129.         self.finger_count = 10
+130.         self.uid = uuid.uuid1()
+131.         self.time_registered = time_registered or dt.time(1, 23, 45, 6789)
+132.         self.birthdate = birthdate or dt.date(2013, 1, 23)
+133.         self.birthtime = birthtime or dt.time(0, 1, 2, 3333)
+134.         self.activation_date = dt.date(2013, 12, 11)
+135.         self.sex = sex
+136.         self.hair_color = hair_color
+137.         self.employer = employer
+138.         self.relatives = []
+139.         self.various_data = various_data or {
+140.             "pets": ["cat", "dog"],
+141.             "address": "1600 Pennsylvania Ave\nWashington, DC 20006",
+142.         }
+143. 
+144.     @property
+145.     def since_created(self):
+146.         return dt.datetime(2013, 11, 24) - self.created
+147. 
+148.     def __repr__(self):
+149.         return f"<User {self.name}>"
+150. 
+151. 
+152. class Blog:
+153.     def __init__(self, title, user, collaborators=None, categories=None, id_=None):
+154.         self.title = title
+155.         self.user = user
+156.         self.collaborators = collaborators or []  # List/tuple of users
+157.         self.categories = categories
+158.         self.id = id_
+159. 
+160.     def __contains__(self, item):
+161.         return item.name in [each.name for each in self.collaborators]
+162. 
+163. 
+164. ###### Schemas #####
+165. 
+166. 
+167. class Uppercased(fields.String):
+168.     """Custom field formatting example."""
+169. 
+170.     def _serialize(self, value, attr, obj, **kwargs):
+171.         if value:
+172.             return value.upper()
+173.         return None
+174. 
+175. 
+176. def get_lowername(obj):
+177.     if obj is None:
+178.         return missing
+179.     if isinstance(obj, dict):
+180.         return obj.get("name", "").lower()
+181.     return obj.name.lower()
+182. 
+183. 
+184. class UserSchema(Schema):
+185.     name = fields.String()
+186.     age: fields.Field = fields.Float()
+187.     created = fields.DateTime()
+188.     created_formatted = fields.DateTime(
+189.         format="%Y-%m-%d", attribute="created", dump_only=True
+190.     )
+191.     created_iso = fields.DateTime(format="iso", attribute="created", dump_only=True)
+192.     updated = fields.DateTime()
+193.     species = fields.String(attribute="SPECIES")
+194.     id = fields.String(dump_default="no-id")
+195.     uppername = Uppercased(attribute="name", dump_only=True)
+196.     homepage = fields.Url()
+197.     email = fields.Email()
+198.     balance = fields.Decimal()
+199.     is_old: fields.Field = fields.Method("get_is_old")
+200.     lowername = fields.Function(get_lowername)
+201.     registered = fields.Boolean()
+202.     hair_colors = fields.List(fields.Raw)
+203.     sex_choices = fields.List(fields.Raw)
+204.     finger_count = fields.Integer()
+205.     uid = fields.UUID()
+206.     time_registered = fields.Time()
+207.     birthdate = fields.Date()
+208.     birthtime = fields.Time()
+209.     activation_date = fields.Date()
+210.     since_created = fields.TimeDelta()
+211.     sex = fields.Str(validate=validate.OneOf(list(GenderEnum.__members__)))
+212.     various_data = fields.Dict()
+213. 
+214.     class Meta:
+215.         render_module = simplejson
+216. 
+217.     def get_is_old(self, obj):
+218.         if obj is None:
+219.             return missing
+220.         if isinstance(obj, dict):
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 12s</sub>
+
+### ❌ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: tests/test_serialization.py\n@@\n     def test_method_field_does_not_swallow_attribute_error(self, user):\n         class Sch(Schema):\n             def raise_error(self, obj):\n                 raise AttributeError\n \n             mfield = fields.Method(\"raise_error\")\n \n         with pytest.raises(AttributeError):\n             Sch().dump(user)\n+\n+    def test_method_field_serialization_accepts_legacy_signature(self, user):\n+        class Sch(Schema):\n+            name = fields.Method(\"get_name\")\n+\n+            def get_name(self, obj):\n+                return obj.name.upper()\n+\n+        assert Sch().dump(user)[\"name\"] == user.name.upper()\n \n     def test_function_field_non_callable_deserialize(self):\n         field = fields.Function(deserialize=\"uncallable\")\n         assert field.deserialize(\"foo\") == \"foo\"\n*** End Patch\n"
+```
+
+</details>
+
+<details>
+<summary>11 lines</summary>
+
+```
+Failed to apply patch: Error: Failed to find expected lines in /tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/tests/test_serialization.py:
+    def test_method_field_does_not_swallow_attribute_error(self, user):
+        class Sch(Schema):
+            def raise_error(self, obj):
+                raise AttributeError
+
+            mfield = fields.Method("raise_error")
+
+        with pytest.raises(AttributeError):
+            Sch().dump(user)
+
+    def test_function_field_non_callable_deserialize(self):
+        field = fields.Function(deserialize="uncallable")
+        assert field.deserialize("foo") == "foo"
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 15s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/tests/test_serialization.py**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "test_method_field_does_not_swallow_attribute_error|test_function_field_non_callable_deserialize",
+  "path": "/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/tests/test_serialization.py",
+  "output_mode": "content",
+  "n": true,
+  "C": 5
+}
+```
+
+</details>
+
+```
+/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/tests/test_serialization.py:    def test_method_field_does_not_swallow_attribute_error(self):
+```
+
+
+---
+
+<sub>⏱️ 1m 19s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/tests/test_serialization.py.**
+
+/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/tests/test_serialization.py (lines 380-520)
+
+<details>
+<summary>141 lines</summary>
+
+```
+380.         assert m6s == user.m6
+381. 
+382.     def test_decimal_field_special_values_not_permitted(self, user):
+383.         user.m7 = "-0"
+384. 
+385.         field = fields.Decimal(places=2)
+386. 
+387.         m7s = field.serialize("m7", user)
+388.         assert isinstance(m7s, decimal.Decimal)
+389.         assert m7s.is_zero()
+390.         assert m7s.is_signed()
+391. 
+392.     def test_decimal_field_fixed_point_representation(self, user):
+393.         """
+394.         Test we get fixed-point string representation for a Decimal number that would normally
+395.         output in engineering notation.
+396.         """
+397.         user.m1 = "0.00000000100000000"
+398. 
+399.         field = fields.Decimal()
+400.         s = field.serialize("m1", user)
+401.         assert isinstance(s, decimal.Decimal)
+402.         assert s == decimal.Decimal("1.00000000E-9")
+403. 
+404.         field = fields.Decimal(as_string=True)
+405.         s = field.serialize("m1", user)
+406.         assert isinstance(s, str)
+407.         assert s == user.m1
+408. 
+409.         field = fields.Decimal(as_string=True, places=2)
+410.         s = field.serialize("m1", user)
+411.         assert isinstance(s, str)
+412.         assert s == "0.00"
+413. 
+414.     def test_email_field_serialize_none(self, user):
+415.         user.email = None
+416.         field = fields.Email()
+417.         assert field.serialize("email", user) is None
+418. 
+419.     def test_dict_field_serialize_none(self, user):
+420.         user.various_data = None
+421.         field = fields.Dict()
+422.         assert field.serialize("various_data", user) is None
+423. 
+424.     def test_dict_field_serialize(self, user):
+425.         user.various_data = {"foo": "bar"}
+426.         field = fields.Dict()
+427.         dump = field.serialize("various_data", user)
+428.         assert dump == {"foo": "bar"}
+429.         # Check dump is a distinct object
+430.         dump["foo"] = "baz"
+431.         assert user.various_data["foo"] == "bar"
+432. 
+433.     def test_dict_field_serialize_ordereddict(self, user):
+434.         user.various_data = OrderedDict([("foo", "bar"), ("bar", "baz")])
+435.         field = fields.Dict()
+436.         assert field.serialize("various_data", user) == OrderedDict(
+437.             [("foo", "bar"), ("bar", "baz")]
+438.         )
+439. 
+440.     def test_structured_dict_value_serialize(self, user):
+441.         user.various_data = {"foo": decimal.Decimal(1)}
+442.         field = fields.Dict(values=fields.Decimal)
+443.         assert field.serialize("various_data", user) == {"foo": 1}
+444. 
+445.     def test_structured_dict_key_serialize(self, user):
+446.         user.various_data = {1: "bar"}
+447.         field = fields.Dict(keys=fields.Str)
+448.         assert field.serialize("various_data", user) == {"1": "bar"}
+449. 
+450.     def test_structured_dict_key_value_serialize(self, user):
+451.         user.various_data = {1: decimal.Decimal(1)}
+452.         field = fields.Dict(keys=fields.Str, values=fields.Decimal)
+453.         assert field.serialize("various_data", user) == {"1": 1}
+454. 
+455.     def test_url_field_serialize_none(self, user):
+456.         user.homepage = None
+457.         field = fields.Url()
+458.         assert field.serialize("homepage", user) is None
+459. 
+460.     def test_method_field_with_method_missing(self):
+461.         class BadSerializer(Schema):
+462.             bad_field = fields.Method("invalid")
+463. 
+464.         with pytest.raises(AttributeError):
+465.             BadSerializer()
+466. 
+467.     def test_method_field_passed_serialize_only_is_dump_only(self, user):
+468.         field = fields.Method(serialize="method")
+469.         assert field.dump_only is True
+470.         assert field.load_only is False
+471. 
+472.     def test_method_field_passed_deserialize_only_is_load_only(self):
+473.         field = fields.Method(deserialize="somemethod")
+474.         assert field.load_only is True
+475.         assert field.dump_only is False
+476. 
+477.     def test_method_field_with_uncallable_attribute(self):
+478.         class BadSerializer(Schema):
+479.             foo = "not callable"
+480.             bad_field = fields.Method("foo")
+481. 
+482.         with pytest.raises(TypeError):
+483.             BadSerializer()
+484. 
+485.     # https://github.com/marshmallow-code/marshmallow/issues/395
+486.     def test_method_field_does_not_swallow_attribute_error(self):
+487.         class MySchema(Schema):
+488.             mfield = fields.Method("raise_error")
+489. 
+490.             def raise_error(self, obj):
+491.                 raise AttributeError
+492. 
+493.         with pytest.raises(AttributeError):
+494.             MySchema().dump({})
+495. 
+496.     def test_method_with_no_serialize_is_missing(self):
+497.         m = fields.Method()
+498.         m.parent = Schema()
+499. 
+500.         assert m.serialize("", "", None) is missing_
+501. 
+502.     def test_serialize_with_data_key_param(self):
+503.         class DumpToSchema(Schema):
+504.             name = fields.String(data_key="NamE")
+505.             years = fields.Integer(data_key="YearS")
+506. 
+507.         data = {"name": "Richard", "years": 11}
+508.         result = DumpToSchema().dump(data)
+509.         assert result == {"NamE": "Richard", "YearS": 11}
+510. 
+511.     def test_serialize_with_data_key_as_empty_string(self):
+512.         class MySchema(Schema):
+513.             name = fields.Raw(data_key="")
+514. 
+515.         schema = MySchema()
+516.         assert schema.dump({"name": "Grace"}) == {"": "Grace"}
+517. 
+518.     def test_serialize_with_attribute_and_data_key_uses_data_key(self):
+519.         class ConfusedDumpToAndAttributeSerializer(Schema):
+520.             name = fields.String(data_key="FullName")
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 23s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: tests/test_serialization.py\n@@\n     def test_method_field_does_not_swallow_attribute_error(self):\n         class MySchema(Schema):\n             mfield = fields.Method(\"raise_error\")\n \n             def raise_error(self, obj):\n                 raise AttributeError\n \n         with pytest.raises(AttributeError):\n             MySchema().dump({})\n+\n+    def test_method_field_accepts_legacy_serialize_signature(self):\n+        class MySchema(Schema):\n+            name = fields.Method(\"get_name\")\n+\n+            def get_name(self, obj):\n+                return obj[\"name\"].upper()\n+\n+        assert MySchema().dump({\"name\": \"monty\"}) == {\"name\": \"MONTY\"}\n \n     def test_method_with_no_serialize_is_missing(self):\n         m = fields.Method()\n         m.parent = Schema()\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/tests/test_serialization.py
+```
+
+
+---
+
+<sub>⏱️ 1m 28s</sub>
+
+### ✅ `bash`
+
+**Run temporary repro test**
+
+$ cd /tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo && docker exec bugbash-9310e80e bash -lc "cd /repo && python3 -m pytest tests/test_serialization.py::TestFieldSerialization::test_method_field_accepts_legacy_serialize_signature -xvs"
+
+<details>
+<summary>37 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 1 item
+
+tests/test_serialization.py::TestFieldSerialization::test_method_field_accepts_legacy_serialize_signature FAILED
+
+=================================== FAILURES ===================================
+_ TestFieldSerialization.test_method_field_accepts_legacy_serialize_signature __
+
+self = <tests.test_serialization.TestFieldSerialization object at 0x71cd20386560>
+
+    def test_method_field_accepts_legacy_serialize_signature(self):
+        class MySchema(Schema):
+            name = fields.Method("get_name")
+    
+            def get_name(self, obj):
+                return obj["name"].upper()
+    
+>       assert MySchema().dump({"name": "monty"}) == {"name": "MONTY"}
+
+tests/test_serialization.py:503: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/marshmallow/schema.py:572: in dump
+    result = self._serialize(processed_obj, many=many)
+src/marshmallow/schema.py:541: in _serialize
+    value = field_obj.serialize(attr_name, obj, accessor=self.get_attribute)
+src/marshmallow/fields.py:340: in serialize
+    return self._serialize(value, attr, obj, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fields.Method(dump_default=<marshmallow.missing>, attribute=None, validate=None, required=False, load_only=False, dum...equired': 'Missing data for required field.', 'null': 'Field may not be null.', 'validator_failed': 'Invalid value.'})>
+value = None, attr = 'name', obj = {'name': 'monty'}, kwargs = {}
+
+    def _serialize(self, value, attr, obj, **kwargs):
+        if self._serialize_method is not None:
+>           return self._serialize_method(obj, field_name=attr)
+E           TypeError: TestFieldSerialization.test_method_field_accepts_legacy_serialize_signature.<locals>.MySchema.get_name() got an unexpected keyword argument 'field_name'
+
+src/marshmallow/fields.py:2049: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_serialization.py::TestFieldSerialization::test_method_field_accepts_legacy_serialize_signature
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.28s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 52s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/src/marshmallow/fields.py.**
+
+/tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/src/marshmallow/fields.py (lines 1-80)
+
+<details>
+<summary>80 lines</summary>
+
+```
+1. # ruff: noqa: SLF001
+2. from __future__ import annotations
+3. 
+4. import abc
+5. import collections
+6. import copy
+7. import datetime as dt
+8. import decimal
+9. import email.utils
+10. import ipaddress
+11. import math
+12. import numbers
+13. import typing
+14. import uuid
+15. from collections.abc import Mapping as _Mapping
+16. from enum import Enum as EnumType
+17. 
+18. try:
+19.     from typing import Unpack
+20. except ImportError:  # Remove when dropping Python 3.10
+21.     from typing_extensions import Unpack
+22. 
+23. # Remove when dropping Python 3.10
+24. try:
+25.     from backports.datetime_fromisoformat import MonkeyPatch
+26. except ImportError:
+27.     pass
+28. else:
+29.     MonkeyPatch.patch_fromisoformat()
+30. 
+31. from marshmallow import class_registry, types, utils, validate
+32. from marshmallow.constants import missing as missing_
+33. from marshmallow.exceptions import (
+34.     StringNotCollectionError,
+35.     ValidationError,
+36.     _FieldInstanceResolutionError,
+37. )
+38. from marshmallow.validate import And, Length
+39. 
+40. if typing.TYPE_CHECKING:
+41.     from marshmallow.schema import Schema, SchemaMeta
+42. 
+43. 
+44. __all__ = [
+45.     "IP",
+46.     "URL",
+47.     "UUID",
+48.     "AwareDateTime",
+49.     "Bool",
+50.     "Boolean",
+51.     "Constant",
+52.     "Date",
+53.     "DateTime",
+54.     "Decimal",
+55.     "Dict",
+56.     "Email",
+57.     "Enum",
+58.     "Field",
+59.     "Float",
+60.     "Function",
+61.     "IPInterface",
+62.     "IPv4",
+63.     "IPv4Interface",
+64.     "IPv6",
+65.     "IPv6Interface",
+66.     "Int",
+67.     "Integer",
+68.     "List",
+69.     "Mapping",
+70.     "Method",
+71.     "NaiveDateTime",
+72.     "Nested",
+73.     "Number",
+74.     "Pluck",
+75.     "Raw",
+76.     "Str",
+77.     "String",
+78.     "Time",
+79.     "TimeDelta",
+80.     "Tuple",
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 4s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: src/marshmallow/fields.py\n@@\n import copy\n import datetime as dt\n import decimal\n import email.utils\n+import inspect\n import ipaddress\n import math\n import numbers\n import typing\n@@\n     def __init__(\n         self,\n         serialize: str | None = None,\n         deserialize: str | None = None,\n@@\n         self.serialize_method_name = serialize\n         self.deserialize_method_name = deserialize\n         self._serialize_method = None\n+        self._serialize_method_takes_field_name = False\n         self._deserialize_method = None\n \n+    @staticmethod\n+    def _method_accepts_field_name_arg(method) -> bool:\n+        try:\n+            parameters = inspect.signature(method).parameters.values()\n+        except (TypeError, ValueError):\n+            return False\n+\n+        return any(\n+            parameter.kind is inspect.Parameter.VAR_KEYWORD\n+            or (\n+                parameter.name == \"field_name\"\n+                and parameter.kind\n+                in (\n+                    inspect.Parameter.POSITIONAL_OR_KEYWORD,\n+                    inspect.Parameter.KEYWORD_ONLY,\n+                )\n+            )\n+            for parameter in parameters\n+        )\n+\n     def _bind_to_schema(self, field_name, parent):\n         if self.serialize_method_name:\n             self._serialize_method = utils.callable_or_raise(\n                 getattr(parent, self.serialize_method_name)\n             )\n+            self._serialize_method_takes_field_name = (\n+                self._method_accepts_field_name_arg(self._serialize_method)\n+            )\n \n         if self.deserialize_method_name:\n             self._deserialize_method = utils.callable_or_raise(\n                 getattr(parent, self.deserialize_method_name)\n             )\n@@\n     def _serialize(self, value, attr, obj, **kwargs):\n         if self._serialize_method is not None:\n-            return self._serialize_method(obj, field_name=attr)\n+            if self._serialize_method_takes_field_name:\n+                return self._serialize_method(obj, field_name=attr)\n+            return self._serialize_method(obj)\n         return missing_\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo/src/marshmallow/fields.py
+```
+
+
+---
+
+<sub>⏱️ 2m 15s</sub>
+
+### 💬 Copilot
+
+The compatibility guard is in place; I’m running the regression path and the broader schema suite now.
+
+---
+
+<sub>⏱️ 2m 15s</sub>
+
+### ✅ `sql`
+
+**Start validation**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "description": "Start validation",
+  "query": "INSERT OR REPLACE INTO todos (id, title, description, status) VALUES ('fix-method-field', 'Fix Method serialization', 'Make Method fields preserve legacy serializer signatures while still supporting optional field_name-aware methods.', 'done');\nINSERT OR REPLACE INTO todos (id, title, description, status) VALUES ('validate-fix', 'Validate fix', 'Run focused regression checks and the required containerized pytest selection.', 'in_progress');"
+}
+```
+
+</details>
+
+<details>
+<summary>5 lines</summary>
+
+```
+Executed 2 statement(s):
+
+1. INSERT
+   1 row(s) inserted. Last inserted row ID: 4.
+
+2. INSERT
+   1 row(s) inserted. Last inserted row ID: 5.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 16s</sub>
+
+### ✅ `bash`
+
+**Run focused regression tests**
+
+$ cd /tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo && docker exec bugbash-9310e80e bash -lc "cd /repo && python3 -m pytest tests/test_serialization.py::TestFieldSerialization::test_method_field_accepts_legacy_serialize_signature tests/test_schema.py::test_method_field tests/test_serialization.py::TestFieldSerialization::test_method_field_does_not_swallow_attribute_error -xvs"
+
+<details>
+<summary>11 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 3 items
+
+tests/test_serialization.py::TestFieldSerialization::test_method_field_accepts_legacy_serialize_signature PASSED
+tests/test_schema.py::test_method_field PASSED
+tests/test_serialization.py::TestFieldSerialization::test_method_field_does_not_swallow_attribute_error PASSED
+
+============================== 3 passed in 0.06s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 16s</sub>
+
+### ✅ `bash`
+
+**Check field_name support**
+
+$ cd /tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo && docker exec bugbash-9310e80e bash -lc 'cd /repo && python3 - <<"PY"
+from marshmallow import Schema, fields
+
+class S(Schema):
+    first = fields.Method("show")
+    second = fields.Method("show")
+    def show(self, obj, field_name=None):
+        return field_name
+
+result = S().dump({})
+assert result == {"first": "first", "second": "second"}
+print(result)
+PY'
+
+```
+{'first': 'first', 'second': 'second'}
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 2m 36s</sub>
+
+### 💬 Copilot
+
+I’ve removed the temporary repro and am finishing on the clean, bug-fix-only patch now.
+
+---
+
+<sub>⏱️ 2m 36s</sub>
+
+### ✅ `sql`
+
+**Complete repro task**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "description": "Complete repro task",
+  "query": "UPDATE todos SET status = 'done' WHERE id = 'add-repro-test';\nUPDATE todos SET status = 'done' WHERE id = 'read-task-instructions';"
+}
+```
+
+</details>
+
+<details>
+<summary>5 lines</summary>
+
+```
+Executed 2 statement(s):
+
+1. UPDATE
+   1 row(s) updated.
+
+2. UPDATE
+   1 row(s) updated.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 39s</sub>
+
+### ✅ `bash`
+
+**Revert temp test and run required suite**
+
+$ cd /tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo && git checkout -- tests/test_serialization.py && docker exec bugbash-9310e80e bash -lc 'cd /repo && python3 -m pytest tests/test_context.py::TestContext::test_context_function tests/test_context.py::TestContext::test_context_method tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_load tests/test_schema.py::TestNestedSchema::test_exclude tests/test_schema.py::TestNestedSchema::test_list_field tests/test_schema.py::TestNestedSchema::test_nested tests/test_schema.py::TestNestedSchema::test_nested_function_field tests/test_schema.py::TestNestedSchema::test_nested_many_fields tests/test_schema.py::TestNestedSchema::test_nested_method_field tests/test_schema.py::TestNestedSchema::test_nested_only tests/test_schema.py::test_as_string tests/test_schema.py::test_can_serialize_time tests/test_schema.py::test_can_serialize_uuid tests/test_schema.py::test_class_variable tests/test_schema.py::test_custom_field tests/test_schema.py::test_datetime_formatted_field tests/test_schema.py::test_datetime_iso_field tests/test_schema.py::test_dump_many tests/test_schema.py::test_dump_returns_a_dict tests/test_schema.py::test_dumping_single_object_with_collection_schema tests/test_schema.py::test_dumps_many tests/test_schema.py::test_dumps_returns_a_string tests/test_schema.py::test_dumps_returns_json tests/test_schema.py::test_email_field tests/test_schema.py::test_exclude_fields tests/test_schema.py::test_exclude_in_init tests/test_schema.py::test_function_field tests/test_schema.py::test_integer_field tests/test_schema.py::test_method_field tests/test_schema.py::test_naive_datetime_field tests/test_schema.py::test_serialize_many tests/test_schema.py::test_serializer_dump tests/test_schema.py::test_serializing_basic_object tests/test_schema.py::test_serializing_dict tests/test_schema.py::test_serializing_generator tests/test_schema.py::test_serializing_none tests/test_schema.py::test_tz_datetime_field tests/test_schema.py::test_url_field tests/test_serialization.py::TestFieldSerialization::test_method_field_does_not_swallow_attribute_error -xvs' && echo '
+--- git diff ---' && git --no-pager diff -- src/marshmallow/fields.py
+
+<details>
+<summary>105 lines</summary>
+
+```diff
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 39 items
+
+tests/test_context.py::TestContext::test_context_function PASSED
+tests/test_context.py::TestContext::test_context_method PASSED
+tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_load PASSED
+tests/test_schema.py::TestNestedSchema::test_exclude PASSED
+tests/test_schema.py::TestNestedSchema::test_list_field PASSED
+tests/test_schema.py::TestNestedSchema::test_nested PASSED
+tests/test_schema.py::TestNestedSchema::test_nested_function_field PASSED
+tests/test_schema.py::TestNestedSchema::test_nested_many_fields PASSED
+tests/test_schema.py::TestNestedSchema::test_nested_method_field PASSED
+tests/test_schema.py::TestNestedSchema::test_nested_only PASSED
+tests/test_schema.py::test_as_string PASSED
+tests/test_schema.py::test_can_serialize_time PASSED
+tests/test_schema.py::test_can_serialize_uuid PASSED
+tests/test_schema.py::test_class_variable PASSED
+tests/test_schema.py::test_custom_field PASSED
+tests/test_schema.py::test_datetime_formatted_field PASSED
+tests/test_schema.py::test_datetime_iso_field PASSED
+tests/test_schema.py::test_dump_many PASSED
+tests/test_schema.py::test_dump_returns_a_dict PASSED
+tests/test_schema.py::test_dumping_single_object_with_collection_schema PASSED
+tests/test_schema.py::test_dumps_many PASSED
+tests/test_schema.py::test_dumps_returns_a_string PASSED
+tests/test_schema.py::test_dumps_returns_json PASSED
+tests/test_schema.py::test_email_field PASSED
+tests/test_schema.py::test_exclude_fields PASSED
+tests/test_schema.py::test_exclude_in_init PASSED
+tests/test_schema.py::test_function_field PASSED
+tests/test_schema.py::test_integer_field PASSED
+tests/test_schema.py::test_method_field PASSED
+tests/test_schema.py::test_naive_datetime_field PASSED
+tests/test_schema.py::test_serialize_many PASSED
+tests/test_schema.py::test_serializer_dump PASSED
+tests/test_schema.py::test_serializing_basic_object PASSED
+tests/test_schema.py::test_serializing_dict PASSED
+tests/test_schema.py::test_serializing_generator PASSED
+tests/test_schema.py::test_serializing_none PASSED
+tests/test_schema.py::test_tz_datetime_field PASSED
+tests/test_schema.py::test_url_field PASSED
+tests/test_serialization.py::TestFieldSerialization::test_method_field_does_not_swallow_attribute_error PASSED
+
+============================== 39 passed in 0.35s ==============================
+
+--- git diff ---
+diff --git a/src/marshmallow/fields.py b/src/marshmallow/fields.py
+index 521bba4..4c32cd7 100644
+--- a/src/marshmallow/fields.py
++++ b/src/marshmallow/fields.py
+@@ -7,6 +7,7 @@ import copy
+ import datetime as dt
+ import decimal
+ import email.utils
++import inspect
+ import ipaddress
+ import math
+ import numbers
+@@ -2029,13 +2030,37 @@ class Method(Field):
+         self.serialize_method_name = serialize
+         self.deserialize_method_name = deserialize
+         self._serialize_method = None
++        self._serialize_method_takes_field_name = False
+         self._deserialize_method = None
+ 
++    @staticmethod
++    def _method_accepts_field_name_arg(method) -> bool:
++        try:
++            parameters = inspect.signature(method).parameters.values()
++        except (TypeError, ValueError):
++            return False
++
++        return any(
++            parameter.kind is inspect.Parameter.VAR_KEYWORD
++            or (
++                parameter.name == "field_name"
++                and parameter.kind
++                in (
++                    inspect.Parameter.POSITIONAL_OR_KEYWORD,
++                    inspect.Parameter.KEYWORD_ONLY,
++                )
++            )
++            for parameter in parameters
++        )
++
+     def _bind_to_schema(self, field_name, parent):
+         if self.serialize_method_name:
+             self._serialize_method = utils.callable_or_raise(
+                 getattr(parent, self.serialize_method_name)
+             )
++            self._serialize_method_takes_field_name = (
++                self._method_accepts_field_name_arg(self._serialize_method)
++            )
+ 
+         if self.deserialize_method_name:
+             self._deserialize_method = utils.callable_or_raise(
+@@ -2046,7 +2071,9 @@ class Method(Field):
+ 
+     def _serialize(self, value, attr, obj, **kwargs):
+         if self._serialize_method is not None:
+-            return self._serialize_method(obj, field_name=attr)
++            if self._serialize_method_takes_field_name:
++                return self._serialize_method(obj, field_name=attr)
++            return self._serialize_method(obj)
+         return missing_
+ 
+     def _deserialize(self, value, attr, data, **kwargs):
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 51s</sub>
+
+### ✅ `sql`
+
+**Mark validation done**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "description": "Mark validation done",
+  "query": "UPDATE todos SET status = 'done' WHERE id = 'validate-fix';\nUPDATE todos SET status = 'done' WHERE id = 'investigate-method-regression';"
+}
+```
+
+</details>
+
+<details>
+<summary>5 lines</summary>
+
+```
+Executed 2 statement(s):
+
+1. UPDATE
+   1 row(s) updated.
+
+2. UPDATE
+   1 row(s) updated.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 52s</sub>
+
+### ✅ `bash`
+
+**Check final worktree state**
+
+$ cd /tmp/bugbash_feature-add-e8d5e590_goldeneye_85m7_52g/repo && git --no-pager status --short
+
+```
+M src/marshmallow/fields.py
+?? final_prompt.txt
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 2m 59s</sub>
+
+### 💬 Copilot
+
+**Fixed.** `fields.Method` now preserves backward compatibility by only passing `field_name` to schema serializer methods when that method explicitly accepts it (or `**kwargs`). Existing `def my_method(self, obj)` implementations dump normally again, while newer `field_name`-aware methods still work.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
