@@ -1,0 +1,2013 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `7da7686c-5670-4812-9661-604173899442`  
+> - **Started:** 4/13/2026, 5:50:26 AM  
+> - **Duration:** 1m 56s  
+> - **Exported:** 4/13/2026, 5:52:23 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_8175e5ef.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 4s</sub>
+
+### 💬 Copilot
+
+I’m pulling in the task instructions first, then I’ll implement the requested change end-to-end in the repo.
+
+---
+
+<sub>⏱️ 4s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_8175e5ef.txt.**
+
+/tmp/prompt_8175e5ef.txt
+
+<details>
+<summary>71 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant code and tests, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: marshmallow-code/marshmallow
+7. - Local repo: /tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo  (read & edit files here)
+8. - Docker container: bugbash-be0d1192  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. After upgrading marshmallow to the latest version, all my schemas that use `Method` fields are crashing with a `TypeError` when I try to serialize (dump) objects.
+12. 
+13. I have a schema like this:
+14. 
+15. ```python
+16. from marshmallow import Schema, fields
+17. 
+18. class ProductSchema(Schema):
+19.     name = fields.Str()
+20.     is_available = fields.Method('check_availability')
+21. 
+22.     def check_availability(self, obj):
+23.         return obj.stock > 0
+24. ```
+25. 
+26. Before the upgrade, `ProductSchema().dump(product)` worked perfectly. Now it throws:
+27. 
+28. ```
+29. TypeError: ProductSchema.check_availability() got an unexpected keyword argument 'field_name'
+30. ```
+31. 
+32. I haven't changed any of my code — this started happening immediately after updating the package. It seems like marshmallow is now trying to pass some extra argument to my method that it didn't pass before.
+33. 
+34. This affects every single schema in my project that uses `Method` fields. My serialize methods all follow the documented signature `def my_method(self, obj)` as shown in the marshmallow docs, so I'm confused about why they're suddenly receiving extra arguments.
+35. 
+36. I'm on Python 3.10, installed marshmallow via pip. Not sure if this is a dependency conflict or something? I tried reinstalling from scratch in a fresh virtualenv and still get the same error.
+37. 
+38. As a workaround, I found that adding `**kwargs` to all my method signatures fixes it, but I have dozens of schemas and this feels like a regression rather than something I should have to work around.
+39. 
+40. ## Setup (if needed)
+41. ```bash
+42. docker exec bugbash-be0d1192 bash -c "cd /repo && pip install -e '.[dev]'"
+43. ```
+44. 
+45. ## Testing
+46. Files are bind-mounted — edits in /tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo are immediately visible
+47. in the container. No sync step is needed.
+48. ```bash
+49. docker exec bugbash-be0d1192 bash -c "cd /repo && python3 -m pytest tests/test_context.py::TestContext::test_context_function tests/test_context.py::TestContext::test_context_method tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_load tests/test_schema.py::TestNestedSchema::test_exclude tests/test_schema.py::TestNestedSchema::test_list_field tests/test_schema.py::TestNestedSchema::test_nested tests/test_schema.py::TestNestedSchema::test_nested_function_field tests/test_schema.py::TestNestedSchema::test_nested_many_fields tests/test_schema.py::TestNestedSchema::test_nested_method_field tests/test_schema.py::TestNestedSchema::test_nested_only tests/test_schema.py::test_as_string tests/test_schema.py::test_can_serialize_time tests/test_schema.py::test_can_serialize_uuid tests/test_schema.py::test_class_variable tests/test_schema.py::test_custom_field tests/test_schema.py::test_datetime_formatted_field tests/test_schema.py::test_datetime_iso_field tests/test_schema.py::test_dump_many tests/test_schema.py::test_dump_returns_a_dict tests/test_schema.py::test_dumping_single_object_with_collection_schema tests/test_schema.py::test_dumps_many tests/test_schema.py::test_dumps_returns_a_string tests/test_schema.py::test_dumps_returns_json tests/test_schema.py::test_email_field tests/test_schema.py::test_exclude_fields tests/test_schema.py::test_exclude_in_init tests/test_schema.py::test_function_field tests/test_schema.py::test_integer_field tests/test_schema.py::test_method_field tests/test_schema.py::test_naive_datetime_field tests/test_schema.py::test_serialize_many tests/test_schema.py::test_serializer_dump tests/test_schema.py::test_serializing_basic_object tests/test_schema.py::test_serializing_dict tests/test_schema.py::test_serializing_generator tests/test_schema.py::test_serializing_none tests/test_schema.py::test_tz_datetime_field tests/test_schema.py::test_url_field tests/test_serialization.py::TestFieldSerialization::test_method_field_does_not_swallow_attribute_error -xvs"
+50. ```
+51. 
+52. ## Workflow
+53. 1. **Explore**: Read and explore the local repo at /tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo.
+54. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+55. 3. **Write a Verification Test**: Write a small focused test that reproduces the bug.
+56.    - The test should FAIL on the current code and PASS after your fix.
+57.    - Run the test to confirm it fails.
+58. 4. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo.
+59. 5. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+60.    docker exec bugbash-be0d1192 bash -c "cd /repo && python3 -m pytest tests/test_context.py::TestContext::test_context_function tests/test_context.py::TestContext::test_context_method tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_load tests/test_schema.py::TestNestedSchema::test_exclude tests/test_schema.py::TestNestedSchema::test_list_field tests/test_schema.py::TestNestedSchema::test_nested tests/test_schema.py::TestNestedSchema::test_nested_function_field tests/test_schema.py::TestNestedSchema::test_nested_many_fields tests/test_schema.py::TestNestedSchema::test_nested_method_field tests/test_schema.py::TestNestedSchema::test_nested_only tests/test_schema.py::test_as_string tests/test_schema.py::test_can_serialize_time tests/test_schema.py::test_can_serialize_uuid tests/test_schema.py::test_class_variable tests/test_schema.py::test_custom_field tests/test_schema.py::test_datetime_formatted_field tests/test_schema.py::test_datetime_iso_field tests/test_schema.py::test_dump_many tests/test_schema.py::test_dump_returns_a_dict tests/test_schema.py::test_dumping_single_object_with_collection_schema tests/test_schema.py::test_dumps_many tests/test_schema.py::test_dumps_returns_a_string tests/test_schema.py::test_dumps_returns_json tests/test_schema.py::test_email_field tests/test_schema.py::test_exclude_fields tests/test_schema.py::test_exclude_in_init tests/test_schema.py::test_function_field tests/test_schema.py::test_integer_field tests/test_schema.py::test_method_field tests/test_schema.py::test_naive_datetime_field tests/test_schema.py::test_serialize_many tests/test_schema.py::test_serializer_dump tests/test_schema.py::test_serializing_basic_object tests/test_schema.py::test_serializing_dict tests/test_schema.py::test_serializing_generator tests/test_schema.py::test_serializing_none tests/test_schema.py::test_tz_datetime_field tests/test_schema.py::test_url_field tests/test_serialization.py::TestFieldSerialization::test_method_field_does_not_swallow_attribute_error -xvs"
+61. 6. **Iterate** until all tests pass.
+62. 7. **Remove Your Verification Test**: Revert ALL test changes.
+63.    Use `git checkout -- <test_file>` in /tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo to revert each test file.
+64. 8. **Final Patch**: Run `cd /tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo && git diff` to output the final patch
+65.    (bug fix only, no test additions).
+66. 
+67. IMPORTANT:
+68. - Only modify files necessary to fix the bug.
+69. - The verification test is for development only — remove it before the final patch.
+70. - Ensure ALL existing tests still pass.
+71.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 11s</sub>
+
+### 💬 Copilot
+
+I’ve got the issue details. Next I’m locating the `Method` serialization path and the existing tests around it so I can reproduce the regression cleanly.
+
+---
+
+<sub>⏱️ 11s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "class Method|field_name|Method\\(",
+  "path": "/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src",
+  "output_mode": "content",
+  "glob": "**/*.py",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>97 lines</summary>
+
+```
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/exceptions.py:22:    :param field_name: Field name to store the error on.
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/exceptions.py:30:        field_name: str = SCHEMA,
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/exceptions.py:38:        self.field_name = field_name
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/exceptions.py:45:        if self.field_name == SCHEMA and isinstance(self.messages, dict):
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/exceptions.py:47:        return {self.field_name: self.messages}
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:52:    for field_name, field_value in attrs.items():
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:55:                f'Field for "{field_name}" must be declared as a '
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:60:            ret.append((field_name, field_value))
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:111:        for field_name, _ in cls_fields:
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:112:            del attrs[field_name]
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:140:        """Returns a dictionary of field_name => `Field` pairs declared on the class.
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:438:        #: Dictionary mapping field_names -> :class:`Field` objects
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:511:    def _call_and_store(getter_func, data, *, field_name, error_store, index=None):
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:517:        :param field_name: Field name.
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:524:            error_store.store_error(error.messages, field_name, index=index)
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:649:                field_name = (
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:652:                raw_value = data.get(field_name, missing)
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:672:                    val, field_obj=field_obj, field_name=field_name, d_kwargs=d_kwargs
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:676:                        field_name,
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:684:                    field_name=field_name,
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:693:                    field_obj.data_key if field_obj.data_key is not None else field_name
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:694:                    for field_name, field_obj in self.load_fields.items()
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:795:            field_name = err.field_name
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:797:            if field_name == SCHEMA:
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:802:                    field_obj = self.fields[field_name]
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:804:                    if field_name in self.declared_fields:
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:805:                        field_obj = self.declared_fields[field_name]
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:810:                        else field_name
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:813:                    data_key = field_name
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:964:    def __apply_nested_option(self, option_name, field_names, set_operation) -> None:
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:967:        nested_fields = [name.split(".", 1) for name in field_names if "." in name]
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:988:            available_field_names = self.set_class(self.opts.fields)
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:990:            available_field_names = self.set_class(self.declared_fields.keys())
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:996:            field_names: typing.AbstractSet[typing.Any] = self.set_class(self.only)
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:998:            invalid_fields |= field_names - available_field_names
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:1000:            field_names = available_field_names
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:1004:            # Note that this isn't available_field_names, since we want to
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:1006:            field_names = field_names - self.exclude
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:1007:            invalid_fields |= self.exclude - available_field_names
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:1014:        for field_name in field_names:
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:1015:            field_obj = self.declared_fields[field_name]
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:1016:            self._bind_field(field_name, field_obj)
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:1017:            fields_dict[field_name] = field_obj
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:1020:        for field_name, field_obj in fields_dict.items():
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:1022:                load_fields[field_name] = field_obj
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:1024:                dump_fields[field_name] = field_obj
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:1056:    def on_bind_field(self, field_name: str, field_obj: Field) -> None:
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:1063:    def _bind_field(self, field_name: str, field_obj: Field) -> None:
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:1067:        Also set field load_only and dump_only values if field_name was
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:1070:        if field_name in self.load_only:
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:1072:        if field_name in self.dump_only:
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:1074:        field_obj._bind_to_schema(field_name, self)
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:1075:        self.on_bind_field(field_name, field_obj)
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:1129:            field_names = validator_kwargs["field_names"]
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:1131:            for field_name in field_names:
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:1133:                    field_obj = self.fields[field_name]
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:1135:                    if field_name in self.declared_fields:
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:1137:                    raise ValueError(f'"{field_name}" field does not exist.') from error
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:1140:                    field_obj.data_key if field_obj.data_key is not None else field_name
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:1147:                            value = item[field_obj.attribute or field_name]
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:1154:                                field_name=data_key,
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:1159:                                item.pop(field_name, None)
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:1162:                        value = data[field_obj.attribute or field_name]
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:1169:                            field_name=data_key,
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:1173:                            data.pop(field_name, None)
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/decorators.py:86:def validates(*field_names: str) -> typing.Callable[..., typing.Any]:
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/decorators.py:89:    :param field_names: Names of the fields that the method validates.
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/decorators.py:94:    return set_hook(None, VALIDATES, field_names=field_names)
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/fields.py:403:    def _bind_to_schema(self, field_name: str, parent: Schema | Field) -> None:
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/fields.py:407:        :param field_name: Field name set in schema.
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/fields.py:411:        self.name = self.name or field_name
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/fields.py:692:    :param str field_name: The key to pluck a value from.
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/fields.py:699:        field_name: str,
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/fields.py:706:            nested, only=(field_name,), many=many, unknown=unknown, **kwargs
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/fields.py:708:        self.field_name = field_name
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/fields.py:712:        only_field = self.schema.fields[self.field_name]
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/fields.py:713:        return only_field.data_key or self.field_name
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/fields.py:767:    def _bind_to_schema(self, field_name: str, parent: Schema | Field) -> None:
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/fields.py:768:        super()._bind_to_schema(field_name, parent)
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/fields.py:770:        self.inner._bind_to_schema(field_name, self)
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/fields.py:845:    def _bind_to_schema(self, field_name: str, parent: Schema | Field) -> None:
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/fields.py:846:        super()._bind_to_schema(field_name, parent)
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/fields.py:850:            new_field._bind_to_schema(field_name, self)
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/fields.py:1273:    def _bind_to_schema(self, field_name, parent):
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/fields.py:1274:        super()._bind_to_schema(field_name, parent)
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/fields.py:1648:    def _bind_to_schema(self, field_name, parent):
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/fields.py:1649:        super()._bind_to_schema(field_name, parent)
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/fields.py:1652:            self.value_field._bind_to_schema(field_name, self)
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/fields.py:1658:            self.key_field._bind_to_schema(field_name, self)
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/fields.py:1999:class Method(Field):
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/fields.py:2012:        Serialize methods now receive ``field_name`` as a keyword argument,
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/fields.py:2034:    def _bind_to_schema(self, field_name, parent):
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/fields.py:2045:        super()._bind_to_schema(field_name, parent)
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/fields.py:2049:            return self._serialize_method(obj, field_name=attr)
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/error_store.py:17:    def store_error(self, messages, field_name=SCHEMA, index=None):
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/error_store.py:22:        if field_name != SCHEMA or not isinstance(messages, dict):
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/error_store.py:23:            messages = {field_name: messages}
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 11s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "method_field|Method\\(|field_name",
+  "path": "/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests",
+  "output_mode": "content",
+  "glob": "**/*.py",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>38 lines</summary>
+
+```
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_serialization.py:460:    def test_method_field_with_method_missing(self):
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_serialization.py:462:            bad_field = fields.Method("invalid")
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_serialization.py:467:    def test_method_field_passed_serialize_only_is_dump_only(self, user):
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_serialization.py:468:        field = fields.Method(serialize="method")
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_serialization.py:472:    def test_method_field_passed_deserialize_only_is_load_only(self):
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_serialization.py:473:        field = fields.Method(deserialize="somemethod")
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_serialization.py:477:    def test_method_field_with_uncallable_attribute(self):
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_serialization.py:480:            bad_field = fields.Method("foo")
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_serialization.py:486:    def test_method_field_does_not_swallow_attribute_error(self):
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_serialization.py:488:            mfield = fields.Method("raise_error")
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_serialization.py:497:        m = fields.Method()
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_exceptions.py:20:    def test_can_store_field_name(self):
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_exceptions.py:21:        err = ValidationError("invalid email", field_name="email")
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_exceptions.py:22:        assert err.field_name == "email"
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_deserialization.py:1288:    def test_method_field_deserialization_is_noop_by_default(self):
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_deserialization.py:1290:            uppername = fields.Method("uppercase_name")
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_deserialization.py:1300:            uppername = fields.Method("uppercase_name", deserialize="lowercase_name")
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_deserialization.py:1313:            uppername = fields.Method("uppercase_name", deserialize="lowercase_name")
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_deserialization.py:1318:    def test_method_field_deserialize_only(self):
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_deserialization.py:1320:            name = fields.Method(deserialize="lowercase_name")
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_deserialization.py:1728:    def test_deserialize_with_attribute_param_error_returns_field_name_not_attribute_name(
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_deserialization.py:2215:            name = fields.Method(
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_fields.py:224:        for field_name in ("foo", "baz"):
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_fields.py:225:            assert schema.fields[field_name].inner.format == "iso8601"
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_fields.py:226:        for field_name in ("bar", "qux"):
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_fields.py:227:            assert schema.fields[field_name].tuple_fields[0].format == "iso8601"
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_fields.py:230:    def test_field_named_parent_has_root(self, schema):
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_schema.py:340:        def on_bind_field(self, field_name, field_obj):
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_schema.py:342:            field_obj.metadata["fname"] = field_name
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_schema.py:353:            def on_bind_field(self, field_name, field_obj):
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_schema.py:355:                field_obj.metadata["fname"] = field_name
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_schema.py:528:def test_method_field(serialized_user):
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_schema.py:552:        def on_bind_field(self, field_name, field_obj):
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_schema.py:1930:    def test_nested_method_field(self, blog):
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_decorators.py:647:    def test_allow_arbitrary_field_names_in_error(self):
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_decorators.py:707:                raise ValidationError("from validates_schema str", field_name="foo")
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_context.py:21:    is_owner = fields.Method("get_is_owner")
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/base.py:199:    is_old: fields.Field = fields.Method("get_is_old")
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 12s</sub>
+
+### ✅ `bash`
+
+**Check git status**
+
+$ cd /tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo && git --no-pager status --short
+
+```
+?? final_prompt.txt
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 15s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/fields.py.**
+
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/fields.py (lines 1990-2065)
+
+<details>
+<summary>76 lines</summary>
+
+````
+1990.             except ValueError as error:
+1991.                 raise self.make_error("unknown", choices=self.choices_text) from error
+1992.         try:
+1993.             ret = self.enum[val]
+1994.         except KeyError as error:
+1995.             raise self.make_error("unknown", choices=self.choices_text) from error
+1996.         return ret
+1997. 
+1998. 
+1999. class Method(Field):
+2000.     """A field that takes the value returned by a `Schema <marshmallow.Schema>` method.
+2001. 
+2002.     :param serialize: The name of the Schema method from which
+2003.         to retrieve the value. The method must take an argument ``obj``
+2004.         (in addition to self) that is the object to be serialized.
+2005.     :param deserialize: Optional name of the Schema method for deserializing
+2006.         a value The method must take a single argument ``value``, which is the
+2007.         value to deserialize.
+2008. 
+2009.     .. versionchanged:: 3.0.0
+2010.         Removed ``method_name`` parameter.
+2011.     .. versionchanged:: 4.4.0
+2012.         Serialize methods now receive ``field_name`` as a keyword argument,
+2013.         allowing the same method to be reused across multiple fields with
+2014.         different behavior based on which field is being serialized.
+2015.     """
+2016. 
+2017.     _CHECK_ATTRIBUTE = False
+2018. 
+2019.     def __init__(
+2020.         self,
+2021.         serialize: str | None = None,
+2022.         deserialize: str | None = None,
+2023.         **kwargs: Unpack[_BaseFieldKwargs],  # FIXME: Omit dump_only and load_only
+2024.     ):
+2025.         # Set dump_only and load_only based on arguments
+2026.         kwargs["dump_only"] = bool(serialize) and not bool(deserialize)
+2027.         kwargs["load_only"] = bool(deserialize) and not bool(serialize)
+2028.         super().__init__(**kwargs)
+2029.         self.serialize_method_name = serialize
+2030.         self.deserialize_method_name = deserialize
+2031.         self._serialize_method = None
+2032.         self._deserialize_method = None
+2033. 
+2034.     def _bind_to_schema(self, field_name, parent):
+2035.         if self.serialize_method_name:
+2036.             self._serialize_method = utils.callable_or_raise(
+2037.                 getattr(parent, self.serialize_method_name)
+2038.             )
+2039. 
+2040.         if self.deserialize_method_name:
+2041.             self._deserialize_method = utils.callable_or_raise(
+2042.                 getattr(parent, self.deserialize_method_name)
+2043.             )
+2044. 
+2045.         super()._bind_to_schema(field_name, parent)
+2046. 
+2047.     def _serialize(self, value, attr, obj, **kwargs):
+2048.         if self._serialize_method is not None:
+2049.             return self._serialize_method(obj, field_name=attr)
+2050.         return missing_
+2051. 
+2052.     def _deserialize(self, value, attr, data, **kwargs):
+2053.         if self._deserialize_method is not None:
+2054.             return self._deserialize_method(value)
+2055.         return value
+2056. 
+2057. 
+2058. class Function(Field):
+2059.     """A field that takes the value returned by a function.
+2060. 
+2061.     :param serialize: A callable from which to retrieve the value.
+2062.         The function must take a single argument ``obj`` which is the object
+2063.         to be serialized.
+2064.         If no callable is provided then the ```load_only``` flag will be set
+2065.         to True.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 15s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_schema.py.**
+
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_schema.py (lines 520-545)
+
+<details>
+<summary>26 lines</summary>
+
+```
+520. 
+521. def test_as_string():
+522.     u = User("John", age=42.3)
+523.     serialized = UserFloatStringSchema().dump(u)
+524.     assert type(serialized["age"]) is str
+525.     assert math.isclose(float(serialized["age"]), 42.3)
+526. 
+527. 
+528. def test_method_field(serialized_user):
+529.     assert serialized_user["is_old"] is False
+530.     u = User("Joe", age=81)
+531.     assert UserSchema().dump(u)["is_old"] is True
+532. 
+533. 
+534. def test_function_field(serialized_user, user):
+535.     assert serialized_user["lowername"] == user.name.lower()
+536. 
+537. 
+538. def test_fields_must_be_declared_as_instances(user):
+539.     with pytest.raises(
+540.         TypeError, match='Field for "name" must be declared as a Field instance'
+541.     ):
+542. 
+543.         class BadUserSchema(Schema):
+544.             name = fields.String
+545.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 15s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_serialization.py.**
+
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_serialization.py (lines 450-505)
+
+<details>
+<summary>56 lines</summary>
+
+```
+450.     def test_structured_dict_key_value_serialize(self, user):
+451.         user.various_data = {1: decimal.Decimal(1)}
+452.         field = fields.Dict(keys=fields.Str, values=fields.Decimal)
+453.         assert field.serialize("various_data", user) == {"1": 1}
+454. 
+455.     def test_url_field_serialize_none(self, user):
+456.         user.homepage = None
+457.         field = fields.Url()
+458.         assert field.serialize("homepage", user) is None
+459. 
+460.     def test_method_field_with_method_missing(self):
+461.         class BadSerializer(Schema):
+462.             bad_field = fields.Method("invalid")
+463. 
+464.         with pytest.raises(AttributeError):
+465.             BadSerializer()
+466. 
+467.     def test_method_field_passed_serialize_only_is_dump_only(self, user):
+468.         field = fields.Method(serialize="method")
+469.         assert field.dump_only is True
+470.         assert field.load_only is False
+471. 
+472.     def test_method_field_passed_deserialize_only_is_load_only(self):
+473.         field = fields.Method(deserialize="somemethod")
+474.         assert field.load_only is True
+475.         assert field.dump_only is False
+476. 
+477.     def test_method_field_with_uncallable_attribute(self):
+478.         class BadSerializer(Schema):
+479.             foo = "not callable"
+480.             bad_field = fields.Method("foo")
+481. 
+482.         with pytest.raises(TypeError):
+483.             BadSerializer()
+484. 
+485.     # https://github.com/marshmallow-code/marshmallow/issues/395
+486.     def test_method_field_does_not_swallow_attribute_error(self):
+487.         class MySchema(Schema):
+488.             mfield = fields.Method("raise_error")
+489. 
+490.             def raise_error(self, obj):
+491.                 raise AttributeError
+492. 
+493.         with pytest.raises(AttributeError):
+494.             MySchema().dump({})
+495. 
+496.     def test_method_with_no_serialize_is_missing(self):
+497.         m = fields.Method()
+498.         m.parent = Schema()
+499. 
+500.         assert m.serialize("", "", None) is missing_
+501. 
+502.     def test_serialize_with_data_key_param(self):
+503.         class DumpToSchema(Schema):
+504.             name = fields.String(data_key="NamE")
+505.             years = fields.Integer(data_key="YearS")
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 21s</sub>
+
+### 💬 Copilot
+
+I found the regression: `fields.Method._serialize` now always injects `field_name=...`, which breaks the longstanding documented `def method(self, obj)` signature. I’m checking whether there’s already an established compatibility pattern nearby before patching it.
+
+---
+
+<sub>⏱️ 21s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/fields.py.**
+
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/fields.py (lines 2058-2145)
+
+<details>
+<summary>88 lines</summary>
+
+````
+2058. class Function(Field):
+2059.     """A field that takes the value returned by a function.
+2060. 
+2061.     :param serialize: A callable from which to retrieve the value.
+2062.         The function must take a single argument ``obj`` which is the object
+2063.         to be serialized.
+2064.         If no callable is provided then the ```load_only``` flag will be set
+2065.         to True.
+2066.     :param deserialize: A callable from which to retrieve the value.
+2067.         The function must take a single argument ``value`` which is the value
+2068.         to be deserialized.
+2069.         If no callable is provided then ```value``` will be passed through
+2070.         unchanged.
+2071. 
+2072.     .. versionchanged:: 3.0.0a1
+2073.         Removed ``func`` parameter.
+2074. 
+2075.     .. versionchanged:: 4.0.0
+2076.         Don't pass context to serialization and deserialization functions.
+2077.     """
+2078. 
+2079.     _CHECK_ATTRIBUTE = False
+2080. 
+2081.     def __init__(
+2082.         self,
+2083.         serialize: (
+2084.             typing.Callable[[typing.Any], typing.Any]
+2085.             | typing.Callable[[typing.Any, dict], typing.Any]
+2086.             | None
+2087.         ) = None,
+2088.         deserialize: (
+2089.             typing.Callable[[typing.Any], typing.Any]
+2090.             | typing.Callable[[typing.Any, dict], typing.Any]
+2091.             | None
+2092.         ) = None,
+2093.         **kwargs: Unpack[_BaseFieldKwargs],  # FIXME: Omit dump_only and load_only
+2094.     ):
+2095.         # Set dump_only and load_only based on arguments
+2096.         kwargs["dump_only"] = bool(serialize) and not bool(deserialize)
+2097.         kwargs["load_only"] = bool(deserialize) and not bool(serialize)
+2098.         super().__init__(**kwargs)
+2099.         self.serialize_func = serialize and utils.callable_or_raise(serialize)
+2100.         self.deserialize_func = deserialize and utils.callable_or_raise(deserialize)
+2101. 
+2102.     def _serialize(self, value, attr, obj, **kwargs):
+2103.         return self.serialize_func(obj)
+2104. 
+2105.     def _deserialize(self, value, attr, data, **kwargs):
+2106.         if self.deserialize_func:
+2107.             return self.deserialize_func(value)
+2108.         return value
+2109. 
+2110. 
+2111. _ContantT = typing.TypeVar("_ContantT")
+2112. 
+2113. 
+2114. class Constant(Field[_ContantT]):
+2115.     """A field that (de)serializes to a preset constant.  If you only want the
+2116.     constant added for serialization or deserialization, you should use
+2117.     ``dump_only=True`` or ``load_only=True`` respectively.
+2118. 
+2119.     :param constant: The constant to return for the field attribute.
+2120.     """
+2121. 
+2122.     _CHECK_ATTRIBUTE = False
+2123. 
+2124.     def __init__(self, constant: _ContantT, **kwargs: Unpack[_BaseFieldKwargs]):
+2125.         super().__init__(**kwargs)
+2126.         self.constant = constant
+2127.         self.load_default = constant
+2128.         self.dump_default = constant
+2129.         # If allow_none was not explicitly provided and the constant is None,
+2130.         # None should be considered valid (mirrors Field.__init__ logic).
+2131.         if kwargs.get("allow_none") is None and constant is None:
+2132.             self.allow_none = True
+2133. 
+2134.     def _validate_missing(self, value):
+2135.         # Omit check for value is missing_
+2136.         # Below is just a paranoid check
+2137.         if value is None and not self.allow_none:
+2138.             raise self.make_error("null")
+2139. 
+2140.     def _serialize(self, value, *args, **kwargs) -> _ContantT:
+2141.         return self.constant
+2142. 
+2143.     def _deserialize(self, value, *args, **kwargs) -> _ContantT:
+2144.         return self.constant
+2145.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 21s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "field_name=.*kwargs|kwargs.*field_name|inspect\\.signature|signature\\(",
+  "path": "/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow",
+  "output_mode": "content",
+  "glob": "**/*.py",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+```
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:672:                    val, field_obj=field_obj, field_name=field_name, d_kwargs=d_kwargs
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:1129:            field_names = validator_kwargs["field_names"]
+```
+
+
+---
+
+<sub>⏱️ 26s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_serialization.py.**
+
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_serialization.py (lines 430-520)
+
+<details>
+<summary>91 lines</summary>
+
+```
+430.         dump["foo"] = "baz"
+431.         assert user.various_data["foo"] == "bar"
+432. 
+433.     def test_dict_field_serialize_ordereddict(self, user):
+434.         user.various_data = OrderedDict([("foo", "bar"), ("bar", "baz")])
+435.         field = fields.Dict()
+436.         assert field.serialize("various_data", user) == OrderedDict(
+437.             [("foo", "bar"), ("bar", "baz")]
+438.         )
+439. 
+440.     def test_structured_dict_value_serialize(self, user):
+441.         user.various_data = {"foo": decimal.Decimal(1)}
+442.         field = fields.Dict(values=fields.Decimal)
+443.         assert field.serialize("various_data", user) == {"foo": 1}
+444. 
+445.     def test_structured_dict_key_serialize(self, user):
+446.         user.various_data = {1: "bar"}
+447.         field = fields.Dict(keys=fields.Str)
+448.         assert field.serialize("various_data", user) == {"1": "bar"}
+449. 
+450.     def test_structured_dict_key_value_serialize(self, user):
+451.         user.various_data = {1: decimal.Decimal(1)}
+452.         field = fields.Dict(keys=fields.Str, values=fields.Decimal)
+453.         assert field.serialize("various_data", user) == {"1": 1}
+454. 
+455.     def test_url_field_serialize_none(self, user):
+456.         user.homepage = None
+457.         field = fields.Url()
+458.         assert field.serialize("homepage", user) is None
+459. 
+460.     def test_method_field_with_method_missing(self):
+461.         class BadSerializer(Schema):
+462.             bad_field = fields.Method("invalid")
+463. 
+464.         with pytest.raises(AttributeError):
+465.             BadSerializer()
+466. 
+467.     def test_method_field_passed_serialize_only_is_dump_only(self, user):
+468.         field = fields.Method(serialize="method")
+469.         assert field.dump_only is True
+470.         assert field.load_only is False
+471. 
+472.     def test_method_field_passed_deserialize_only_is_load_only(self):
+473.         field = fields.Method(deserialize="somemethod")
+474.         assert field.load_only is True
+475.         assert field.dump_only is False
+476. 
+477.     def test_method_field_with_uncallable_attribute(self):
+478.         class BadSerializer(Schema):
+479.             foo = "not callable"
+480.             bad_field = fields.Method("foo")
+481. 
+482.         with pytest.raises(TypeError):
+483.             BadSerializer()
+484. 
+485.     # https://github.com/marshmallow-code/marshmallow/issues/395
+486.     def test_method_field_does_not_swallow_attribute_error(self):
+487.         class MySchema(Schema):
+488.             mfield = fields.Method("raise_error")
+489. 
+490.             def raise_error(self, obj):
+491.                 raise AttributeError
+492. 
+493.         with pytest.raises(AttributeError):
+494.             MySchema().dump({})
+495. 
+496.     def test_method_with_no_serialize_is_missing(self):
+497.         m = fields.Method()
+498.         m.parent = Schema()
+499. 
+500.         assert m.serialize("", "", None) is missing_
+501. 
+502.     def test_serialize_with_data_key_param(self):
+503.         class DumpToSchema(Schema):
+504.             name = fields.String(data_key="NamE")
+505.             years = fields.Integer(data_key="YearS")
+506. 
+507.         data = {"name": "Richard", "years": 11}
+508.         result = DumpToSchema().dump(data)
+509.         assert result == {"NamE": "Richard", "YearS": 11}
+510. 
+511.     def test_serialize_with_data_key_as_empty_string(self):
+512.         class MySchema(Schema):
+513.             name = fields.Raw(data_key="")
+514. 
+515.         schema = MySchema()
+516.         assert schema.dump({"name": "Grace"}) == {"": "Grace"}
+517. 
+518.     def test_serialize_with_attribute_and_data_key_uses_data_key(self):
+519.         class ConfusedDumpToAndAttributeSerializer(Schema):
+520.             name = fields.String(data_key="FullName")
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 26s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_context.py.**
+
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_context.py (lines 1-120)
+
+<details>
+<summary>120 lines</summary>
+
+```
+1. import typing
+2. 
+3. import pytest
+4. 
+5. from marshmallow import (
+6.     Schema,
+7.     fields,
+8.     post_dump,
+9.     post_load,
+10.     pre_dump,
+11.     pre_load,
+12.     validates,
+13.     validates_schema,
+14. )
+15. from marshmallow.exceptions import ValidationError
+16. from marshmallow.experimental.context import Context
+17. from tests.base import Blog, User
+18. 
+19. 
+20. class UserContextSchema(Schema):
+21.     is_owner = fields.Method("get_is_owner")
+22.     is_collab = fields.Function(
+23.         lambda user: user in Context[dict[str, typing.Any]].get()["blog"]
+24.     )
+25. 
+26.     def get_is_owner(self, user):
+27.         return Context.get()["blog"].user.name == user.name
+28. 
+29. 
+30. class TestContext:
+31.     def test_context_load_dump(self):
+32.         class ContextField(fields.Integer):
+33.             def _serialize(self, value, attr, obj, **kwargs):
+34.                 if (context := Context[dict].get(None)) is not None:
+35.                     value *= context.get("factor", 1)
+36.                 return super()._serialize(value, attr, obj, **kwargs)
+37. 
+38.             def _deserialize(self, value, attr, data, **kwargs):
+39.                 val = super()._deserialize(value, attr, data, **kwargs)
+40.                 if (context := Context[dict].get(None)) is not None:
+41.                     val *= context.get("factor", 1)
+42.                 return val
+43. 
+44.         class ContextSchema(Schema):
+45.             ctx_fld = ContextField()
+46. 
+47.         ctx_schema = ContextSchema()
+48. 
+49.         assert ctx_schema.load({"ctx_fld": 1}) == {"ctx_fld": 1}
+50.         assert ctx_schema.dump({"ctx_fld": 1}) == {"ctx_fld": 1}
+51.         with Context({"factor": 2}):
+52.             assert ctx_schema.load({"ctx_fld": 1}) == {"ctx_fld": 2}
+53.             assert ctx_schema.dump({"ctx_fld": 1}) == {"ctx_fld": 2}
+54. 
+55.     def test_context_method(self):
+56.         owner = User("Joe")
+57.         blog = Blog(title="Joe Blog", user=owner)
+58.         serializer = UserContextSchema()
+59.         with Context({"blog": blog}):
+60.             data = serializer.dump(owner)
+61.             assert data["is_owner"] is True
+62.             nonowner = User("Fred")
+63.             data = serializer.dump(nonowner)
+64.             assert data["is_owner"] is False
+65. 
+66.     def test_context_function(self):
+67.         owner = User("Fred")
+68.         blog = Blog("Killer Queen", user=owner)
+69.         collab = User("Brian")
+70.         blog.collaborators.append(collab)
+71.         with Context({"blog": blog}):
+72.             serializer = UserContextSchema()
+73.             data = serializer.dump(collab)
+74.             assert data["is_collab"] is True
+75.             noncollab = User("Foo")
+76.             data = serializer.dump(noncollab)
+77.             assert data["is_collab"] is False
+78. 
+79.     def test_function_field_handles_bound_serializer(self):
+80.         class SerializeA:
+81.             def __call__(self, value):
+82.                 return "value"
+83. 
+84.         serialize = SerializeA()
+85. 
+86.         # only has a function field
+87.         class UserFunctionContextSchema(Schema):
+88.             is_collab = fields.Function(serialize)
+89. 
+90.         owner = User("Joe")
+91.         serializer = UserFunctionContextSchema()
+92.         data = serializer.dump(owner)
+93.         assert data["is_collab"] == "value"
+94. 
+95.     def test_nested_fields_inherit_context(self):
+96.         class InnerSchema(Schema):
+97.             likes_bikes = fields.Function(lambda obj: "bikes" in Context.get()["info"])
+98. 
+99.         class CSchema(Schema):
+100.             inner = fields.Nested(InnerSchema)
+101. 
+102.         ser = CSchema()
+103.         with Context[dict]({"info": "i like bikes"}):
+104.             obj: dict[str, dict] = {"inner": {}}
+105.             result = ser.dump(obj)
+106.             assert result["inner"]["likes_bikes"] is True
+107. 
+108.     # Regression test for https://github.com/marshmallow-code/marshmallow/issues/820
+109.     def test_nested_list_fields_inherit_context(self):
+110.         class InnerSchema(Schema):
+111.             foo = fields.Raw()
+112. 
+113.             @validates("foo")
+114.             def validate_foo(self, value, **kwargs):
+115.                 if "foo_context" not in Context[dict].get():
+116.                     raise ValidationError("Missing context")
+117. 
+118.         class OuterSchema(Schema):
+119.             bars = fields.List(fields.Nested(InnerSchema()))
+120.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 35s</sub>
+
+### 💬 Copilot
+
+The compatibility shape is clearer now: the fix should preserve the newer `field_name` feature for methods that opt in, without forcing every existing `Method` handler to accept it. I’m looking for a reusable signature helper before I wire that in.
+
+---
+
+<sub>⏱️ 35s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "inspect\\.signature|Parameter\\.|getfullargspec|signature\\(",
+  "path": "/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow",
+  "output_mode": "content",
+  "glob": "**/*.py",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+```
+No matches found.
+```
+
+
+---
+
+<sub>⏱️ 35s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/utils.py**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "def .*\\*\\*kwargs|\\*\\*kwargs",
+  "path": "/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/utils.py",
+  "output_mode": "content",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+```
+No matches found.
+```
+
+
+---
+
+<sub>⏱️ 35s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/utils.py.**
+
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/utils.py (lines 1-240)
+
+<details>
+<summary>199 lines</summary>
+
+```
+1. """Utility methods for marshmallow."""
+2. 
+3. from __future__ import annotations
+4. 
+5. import datetime as dt
+6. import inspect
+7. import typing
+8. from collections.abc import Mapping, Sequence
+9. 
+10. from marshmallow.constants import missing
+11. 
+12. 
+13. def is_generator(obj) -> typing.TypeGuard[typing.Generator]:
+14.     """Return True if ``obj`` is a generator"""
+15.     return inspect.isgeneratorfunction(obj) or inspect.isgenerator(obj)
+16. 
+17. 
+18. def is_iterable_but_not_string(obj) -> typing.TypeGuard[typing.Iterable]:
+19.     """Return True if ``obj`` is an iterable object that isn't a string."""
+20.     return (hasattr(obj, "__iter__") and not hasattr(obj, "strip")) or is_generator(obj)
+21. 
+22. 
+23. def is_sequence_but_not_string(obj) -> typing.TypeGuard[Sequence]:
+24.     """Return True if ``obj`` is a sequence that isn't a string."""
+25.     return isinstance(obj, Sequence) and not isinstance(obj, (str, bytes))
+26. 
+27. 
+28. def is_collection(obj) -> typing.TypeGuard[typing.Iterable]:
+29.     """Return True if ``obj`` is a collection type, e.g list, tuple, queryset."""
+30.     return is_iterable_but_not_string(obj) and not isinstance(obj, Mapping)
+31. 
+32. 
+33. # https://stackoverflow.com/a/27596917
+34. def is_aware(datetime: dt.datetime) -> bool:
+35.     return (
+36.         datetime.tzinfo is not None and datetime.tzinfo.utcoffset(datetime) is not None
+37.     )
+38. 
+39. 
+40. def from_timestamp(value: typing.Any) -> dt.datetime:
+41.     if value is True or value is False:
+42.         raise ValueError("Not a valid POSIX timestamp")
+43.     value = float(value)
+44.     if value < 0:
+45.         raise ValueError("Not a valid POSIX timestamp")
+46. 
+47.     # Load a timestamp with utc as timezone to prevent using system timezone.
+48.     # Then set timezone to None, to let the Field handle adding timezone info.
+49.     try:
+50.         return dt.datetime.fromtimestamp(value, tz=dt.timezone.utc).replace(tzinfo=None)
+51.     except OverflowError as exc:
+52.         raise ValueError("Timestamp is too large") from exc
+53.     except OSError as exc:
+54.         raise ValueError("Error converting value to datetime") from exc
+55. 
+56. 
+57. def from_timestamp_ms(value: typing.Any) -> dt.datetime:
+58.     if value is True or value is False:
+59.         raise ValueError("Not a valid POSIX timestamp")
+60.     value = float(value)
+61.     return from_timestamp(value / 1000)
+62. 
+63. 
+64. def timestamp(
+65.     value: dt.datetime,
+66. ) -> float:
+67.     if not is_aware(value):
+68.         # When a date is naive, use UTC as zone info to prevent using system timezone.
+69.         value = value.replace(tzinfo=dt.timezone.utc)
+70.     return value.timestamp()
+71. 
+72. 
+73. def timestamp_ms(value: dt.datetime) -> float:
+74.     return timestamp(value) * 1000
+75. 
+76. 
+77. def ensure_text_type(val: str | bytes) -> str:
+78.     if isinstance(val, bytes):
+79.         val = val.decode("utf-8")
+80.     return str(val)
+81. 
+82. 
+83. def pluck(dictlist: list[dict[str, typing.Any]], key: str):
+84.     """Extracts a list of dictionary values from a list of dictionaries.
+85.     ::
+86. 
+87.         >>> dlist = [{'id': 1, 'name': 'foo'}, {'id': 2, 'name': 'bar'}]
+88.         >>> pluck(dlist, 'id')
+89.         [1, 2]
+90.     """
+91.     return [d[key] for d in dictlist]
+92. 
+93. 
+94. # Various utilities for pulling keyed values from objects
+95. 
+96. 
+97. def get_value(obj, key: int | str, default=missing):
+98.     """Helper for pulling a keyed value off various types of objects. Fields use
+99.     this method by default to access attributes of the source object. For object `x`
+100.     and attribute `i`, this method first tries to access `x[i]`, and then falls back to
+101.     `x.i` if an exception is raised.
+102. 
+103.     .. warning::
+104.         If an object `x` does not raise an exception when `x[i]` does not exist,
+105.         `get_value` will never check the value `x.i`. Consider overriding
+106.         `marshmallow.fields.Field.get_value` in this case.
+107.     """
+108.     if not isinstance(key, int) and "." in key:
+109.         return _get_value_for_keys(obj, key.split("."), default)
+110.     return _get_value_for_key(obj, key, default)
+111. 
+112. 
+113. def _get_value_for_keys(obj, keys, default):
+114.     if len(keys) == 1:
+115.         return _get_value_for_key(obj, keys[0], default)
+116.     return _get_value_for_keys(
+117.         _get_value_for_key(obj, keys[0], default), keys[1:], default
+118.     )
+119. 
+120. 
+121. def _get_value_for_key(obj, key, default):
+122.     if not hasattr(obj, "__getitem__"):
+123.         return getattr(obj, key, default)
+124. 
+125.     try:
+126.         return obj[key]
+127.     except (KeyError, IndexError, TypeError, AttributeError):
+128.         return getattr(obj, key, default)
+129. 
+130. 
+131. def set_value(dct: dict[str, typing.Any], key: str, value: typing.Any):
+132.     """Set a value in a dict. If `key` contains a '.', it is assumed
+133.     be a path (i.e. dot-delimited string) to the value's location.
+134. 
+135.     ::
+136. 
+137.         >>> d = {}
+138.         >>> set_value(d, 'foo.bar', 42)
+139.         >>> d
+140.         {'foo': {'bar': 42}}
+141.     """
+142.     if "." in key:
+143.         head, rest = key.split(".", 1)
+144.         target = dct.setdefault(head, {})
+145.         if not isinstance(target, dict):
+146.             raise ValueError(
+147.                 f"Cannot set {key} in {head} due to existing value: {target}"
+148.             )
+149.         set_value(target, rest, value)
+150.     else:
+151.         dct[key] = value
+152. 
+153. 
+154. def callable_or_raise(obj):
+155.     """Check that an object is callable, else raise a :exc:`TypeError`."""
+156.     if not callable(obj):
+157.         raise TypeError(f"Object {obj!r} is not callable.")
+158.     return obj
+159. 
+160. 
+161. def paginate(
+162.     items: Sequence,
+163.     *,
+164.     page: int = 1,
+165.     per_page: int = 20,
+166. ) -> dict[str, typing.Any]:
+167.     """Paginate a sequence of items.
+168. 
+169.     :param items: Sequence of items to paginate.
+170.     :param page: Page number (1-indexed). Defaults to 1.
+171.     :param per_page: Number of items per page. Defaults to 20.
+172.     :return: A dictionary with paginated items and pagination metadata.
+173. 
+174.     ::
+175. 
+176.         >>> paginate([1, 2, 3, 4, 5], page=1, per_page=2)
+177.         {'items': [1, 2], 'page': 1, 'per_page': 2, 'total': 5, 'pages': 3}
+178.     """
+179.     page = max(1, page)
+180.     per_page = max(1, per_page)
+181.     total = len(items)
+182.     start = (page - 1) * per_page
+183.     end = start + per_page
+184.     return {
+185.         "items": list(items[start:end]),
+186.         "page": page,
+187.         "per_page": per_page,
+188.         "total": total,
+189.         "pages": max(1, (total + per_page - 1) // per_page),
+190.     }
+191. 
+192. 
+193. def timedelta_to_microseconds(value: dt.timedelta) -> int:
+194.     """Compute the total microseconds of a timedelta.
+195. 
+196.     https://github.com/python/cpython/blob/v3.13.1/Lib/_pydatetime.py#L805-L807
+197.     """
+198.     return (value.days * (24 * 3600) + value.seconds) * 1000000 + value.microseconds
+199.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 39s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/fields.py.**
+
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/fields.py (lines 1-80)
+
+<details>
+<summary>80 lines</summary>
+
+```
+1. # ruff: noqa: SLF001
+2. from __future__ import annotations
+3. 
+4. import abc
+5. import collections
+6. import copy
+7. import datetime as dt
+8. import decimal
+9. import email.utils
+10. import ipaddress
+11. import math
+12. import numbers
+13. import typing
+14. import uuid
+15. from collections.abc import Mapping as _Mapping
+16. from enum import Enum as EnumType
+17. 
+18. try:
+19.     from typing import Unpack
+20. except ImportError:  # Remove when dropping Python 3.10
+21.     from typing_extensions import Unpack
+22. 
+23. # Remove when dropping Python 3.10
+24. try:
+25.     from backports.datetime_fromisoformat import MonkeyPatch
+26. except ImportError:
+27.     pass
+28. else:
+29.     MonkeyPatch.patch_fromisoformat()
+30. 
+31. from marshmallow import class_registry, types, utils, validate
+32. from marshmallow.constants import missing as missing_
+33. from marshmallow.exceptions import (
+34.     StringNotCollectionError,
+35.     ValidationError,
+36.     _FieldInstanceResolutionError,
+37. )
+38. from marshmallow.validate import And, Length
+39. 
+40. if typing.TYPE_CHECKING:
+41.     from marshmallow.schema import Schema, SchemaMeta
+42. 
+43. 
+44. __all__ = [
+45.     "IP",
+46.     "URL",
+47.     "UUID",
+48.     "AwareDateTime",
+49.     "Bool",
+50.     "Boolean",
+51.     "Constant",
+52.     "Date",
+53.     "DateTime",
+54.     "Decimal",
+55.     "Dict",
+56.     "Email",
+57.     "Enum",
+58.     "Field",
+59.     "Float",
+60.     "Function",
+61.     "IPInterface",
+62.     "IPv4",
+63.     "IPv4Interface",
+64.     "IPv6",
+65.     "IPv6Interface",
+66.     "Int",
+67.     "Integer",
+68.     "List",
+69.     "Mapping",
+70.     "Method",
+71.     "NaiveDateTime",
+72.     "Nested",
+73.     "Number",
+74.     "Pluck",
+75.     "Raw",
+76.     "Str",
+77.     "String",
+78.     "Time",
+79.     "TimeDelta",
+80.     "Tuple",
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 39s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/fields.py**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "import inspect|from inspect",
+  "path": "/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/fields.py",
+  "output_mode": "content",
+  "-n": true
+}
+```
+
+</details>
+
+```
+No matches found.
+```
+
+
+---
+
+<sub>⏱️ 49s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/fields.py**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "def serialize\\(",
+  "path": "/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/fields.py",
+  "output_mode": "content",
+  "-n": true,
+  "head_limit": 20
+}
+```
+
+</details>
+
+```
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/fields.py:314:    def serialize(
+```
+
+
+---
+
+<sub>⏱️ 49s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/fields.py.**
+
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/fields.py (lines 300-390)
+
+<details>
+<summary>91 lines</summary>
+
+```
+300.             raise AssertionError(message) from error
+301.         if isinstance(msg, (str, bytes)):
+302.             msg = msg.format(**kwargs)
+303.         return ValidationError(msg)
+304. 
+305.     def _validate_missing(self, value: typing.Any) -> None:
+306.         """Validate missing values. Raise a :exc:`ValidationError` if
+307.         `value` should be considered missing.
+308.         """
+309.         if value is missing_ and self.required:
+310.             raise self.make_error("required")
+311.         if value is None and not self.allow_none:
+312.             raise self.make_error("null")
+313. 
+314.     def serialize(
+315.         self,
+316.         attr: str,
+317.         obj: typing.Any,
+318.         accessor: (
+319.             typing.Callable[[typing.Any, str, typing.Any], typing.Any] | None
+320.         ) = None,
+321.         **kwargs,
+322.     ):
+323.         """Pulls the value for the given key from the object, applies the
+324.         field's formatting and returns the result.
+325. 
+326.         :param attr: The attribute/key to get from the object.
+327.         :param obj: The object to access the attribute/key from.
+328.         :param accessor: Function used to access values from ``obj``.
+329.         :param kwargs: Field-specific keyword arguments.
+330.         """
+331.         if self._CHECK_ATTRIBUTE:
+332.             value = self.get_value(obj, attr, accessor=accessor)
+333.             if value is missing_:
+334.                 default = self.dump_default
+335.                 value = default() if callable(default) else default
+336.             if value is missing_:
+337.                 return value
+338.         else:
+339.             value = None
+340.         return self._serialize(value, attr, obj, **kwargs)
+341. 
+342.     # If value is None, None may be returned
+343.     @typing.overload
+344.     def deserialize(
+345.         self,
+346.         value: None,
+347.         attr: str | None = None,
+348.         data: typing.Mapping[str, typing.Any] | None = None,
+349.         **kwargs,
+350.     ) -> None | _InternalT: ...
+351. 
+352.     # If value is not None, internal type is returned
+353.     @typing.overload
+354.     def deserialize(
+355.         self,
+356.         value: typing.Any,
+357.         attr: str | None = None,
+358.         data: typing.Mapping[str, typing.Any] | None = None,
+359.         **kwargs,
+360.     ) -> _InternalT: ...
+361. 
+362.     def deserialize(
+363.         self,
+364.         value: typing.Any,
+365.         attr: str | None = None,
+366.         data: typing.Mapping[str, typing.Any] | None = None,
+367.         **kwargs,
+368.     ) -> _InternalT | None:
+369.         """Deserialize ``value``.
+370. 
+371.         :param value: The value to deserialize.
+372.         :param attr: The attribute/key in `data` to deserialize.
+373.         :param data: The raw input data passed to `Schema.load <marshmallow.Schema.load>`.
+374.         :param kwargs: Field-specific keyword arguments.
+375.         :raise ValidationError: If an invalid value is passed or if a required value
+376.             is missing.
+377.         """
+378.         # Validate required fields, deserialize, then validate
+379.         # deserialized value
+380.         self._validate_missing(value)
+381.         if value is missing_:
+382.             _miss = self.load_default
+383.             return _miss() if callable(_miss) else _miss
+384. 
+385.         # Apply pre_load functions
+386.         for func in self.pre_load:
+387.             value = func(value)
+388. 
+389.         if self.allow_none and value is None:
+390.             return None
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 53s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "field_obj.serialize\\(",
+  "path": "/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py",
+  "output_mode": "content",
+  "-n": true,
+  "head_limit": 20
+}
+```
+
+</details>
+
+```
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py:541:            value = field_obj.serialize(attr_name, obj, accessor=self.get_attribute)
+```
+
+
+---
+
+<sub>⏱️ 53s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py.**
+
+/tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/schema.py (lines 520-575)
+
+<details>
+<summary>56 lines</summary>
+
+```
+520.         """
+521.         try:
+522.             value = getter_func(data)
+523.         except ValidationError as error:
+524.             error_store.store_error(error.messages, field_name, index=index)
+525.             # When a Nested field fails validation, the marshalled data is stored
+526.             # on the ValidationError's valid_data attribute
+527.             return error.valid_data or missing
+528.         return value
+529. 
+530.     def _serialize(self, obj: typing.Any, *, many: bool = False):
+531.         """Serialize ``obj``.
+532. 
+533.         :param obj: The object(s) to serialize.
+534.         :param many: `True` if ``data`` should be serialized as a collection.
+535.         :return: A dictionary of the serialized data
+536.         """
+537.         if many and obj is not None:
+538.             return [self._serialize(d, many=False) for d in obj]
+539.         ret = self.dict_class()
+540.         for attr_name, field_obj in self.dump_fields.items():
+541.             value = field_obj.serialize(attr_name, obj, accessor=self.get_attribute)
+542.             if value is missing:
+543.                 continue
+544.             key = field_obj.data_key if field_obj.data_key is not None else attr_name
+545.             ret[key] = value
+546.         return ret
+547. 
+548.     def dump(self, obj: typing.Any, *, many: bool | None = None):
+549.         """Serialize an object to native Python data types according to this
+550.         Schema's fields.
+551. 
+552.         :param obj: The object to serialize.
+553.         :param many: Whether to serialize `obj` as a collection. If `None`, the value
+554.             for `self.many` is used.
+555.         :return: Serialized data
+556. 
+557.         .. versionchanged:: 3.0.0b7
+558.             This method returns the serialized data rather than a ``(data, errors)`` tuple.
+559.             A :exc:`ValidationError <marshmallow.exceptions.ValidationError>` is raised
+560.             if ``obj`` is invalid.
+561.         .. versionchanged:: 3.0.0rc9
+562.             Validation no longer occurs upon serialization.
+563.         """
+564.         many = self.many if many is None else bool(many)
+565.         if self._hooks[PRE_DUMP]:
+566.             processed_obj = self._invoke_dump_processors(
+567.                 PRE_DUMP, obj, many=many, original_data=obj
+568.             )
+569.         else:
+570.             processed_obj = obj
+571. 
+572.         result = self._serialize(processed_obj, many=many)
+573. 
+574.         if self._hooks[POST_DUMP]:
+575.             result = self._invoke_dump_processors(
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 0s</sub>
+
+### 💬 Copilot
+
+I’ve got the fix strategy. First I’m adding a narrow regression test that uses the old documented `Method(self, obj)` signature and should fail against the current code.
+
+---
+
+<sub>⏱️ 1m 0s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_serialization.py\n@@\n     # https://github.com/marshmallow-code/marshmallow/issues/395\n     def test_method_field_does_not_swallow_attribute_error(self):\n         class MySchema(Schema):\n             mfield = fields.Method(\"raise_error\")\n \n             def raise_error(self, obj):\n                 raise AttributeError\n \n         with pytest.raises(AttributeError):\n             MySchema().dump({})\n \n+    def test_method_field_serialize_does_not_require_field_name_kwarg(self):\n+        class ProductSchema(Schema):\n+            is_available = fields.Method(\"check_availability\")\n+\n+            def check_availability(self, obj):\n+                return obj[\"stock\"] > 0\n+\n+        assert ProductSchema().dump({\"stock\": 1}) == {\"is_available\": True}\n+\n     def test_method_with_no_serialize_is_missing(self):\n         m = fields.Method()\n         m.parent = Schema()\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/tests/test_serialization.py
+```
+
+
+---
+
+<sub>⏱️ 1m 5s</sub>
+
+### ✅ `bash`
+
+**Run focused regression test**
+
+$ docker exec bugbash-be0d1192 bash -c "cd /repo && python3 -m pytest tests/test_serialization.py::TestFieldSerialization::test_method_field_serialize_does_not_require_field_name_kwarg -xvs"
+
+<details>
+<summary>37 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 1 item
+
+tests/test_serialization.py::TestFieldSerialization::test_method_field_serialize_does_not_require_field_name_kwarg FAILED
+
+=================================== FAILURES ===================================
+_ TestFieldSerialization.test_method_field_serialize_does_not_require_field_name_kwarg _
+
+self = <tests.test_serialization.TestFieldSerialization object at 0x76f314483070>
+
+    def test_method_field_serialize_does_not_require_field_name_kwarg(self):
+        class ProductSchema(Schema):
+            is_available = fields.Method("check_availability")
+    
+            def check_availability(self, obj):
+                return obj["stock"] > 0
+    
+>       assert ProductSchema().dump({"stock": 1}) == {"is_available": True}
+
+tests/test_serialization.py:503: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/marshmallow/schema.py:572: in dump
+    result = self._serialize(processed_obj, many=many)
+src/marshmallow/schema.py:541: in _serialize
+    value = field_obj.serialize(attr_name, obj, accessor=self.get_attribute)
+src/marshmallow/fields.py:340: in serialize
+    return self._serialize(value, attr, obj, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <fields.Method(dump_default=<marshmallow.missing>, attribute=None, validate=None, required=False, load_only=False, dum...equired': 'Missing data for required field.', 'null': 'Field may not be null.', 'validator_failed': 'Invalid value.'})>
+value = None, attr = 'is_available', obj = {'stock': 1}, kwargs = {}
+
+    def _serialize(self, value, attr, obj, **kwargs):
+        if self._serialize_method is not None:
+>           return self._serialize_method(obj, field_name=attr)
+E           TypeError: TestFieldSerialization.test_method_field_serialize_does_not_require_field_name_kwarg.<locals>.ProductSchema.check_availability() got an unexpected keyword argument 'field_name'
+
+src/marshmallow/fields.py:2049: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_serialization.py::TestFieldSerialization::test_method_field_serialize_does_not_require_field_name_kwarg
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.30s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 15s</sub>
+
+### 💬 Copilot
+
+The failure matches the report exactly. I’m patching `Method` to detect support once at bind time and only send `field_name` to methods that explicitly accept it.
+
+---
+
+<sub>⏱️ 1m 15s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/fields.py\n@@\n import abc\n import collections\n import copy\n import datetime as dt\n import decimal\n import email.utils\n+import inspect\n import ipaddress\n import math\n import numbers\n import typing\n import uuid\n@@\n         super().__init__(**kwargs)\n         self.serialize_method_name = serialize\n         self.deserialize_method_name = deserialize\n         self._serialize_method = None\n+        self._serialize_method_pass_field_name = False\n         self._deserialize_method = None\n \n+    @staticmethod\n+    def _method_accepts_field_name_arg(method) -> bool:\n+        try:\n+            parameters = inspect.signature(method).parameters.values()\n+        except (TypeError, ValueError):\n+            return False\n+\n+        return any(\n+            parameter.kind is inspect.Parameter.VAR_KEYWORD\n+            or (\n+                parameter.name == \"field_name\"\n+                and parameter.kind\n+                in (\n+                    inspect.Parameter.POSITIONAL_OR_KEYWORD,\n+                    inspect.Parameter.KEYWORD_ONLY,\n+                )\n+            )\n+            for parameter in parameters\n+        )\n+\n     def _bind_to_schema(self, field_name, parent):\n         if self.serialize_method_name:\n             self._serialize_method = utils.callable_or_raise(\n                 getattr(parent, self.serialize_method_name)\n             )\n+            self._serialize_method_pass_field_name = (\n+                self._method_accepts_field_name_arg(self._serialize_method)\n+            )\n \n         if self.deserialize_method_name:\n             self._deserialize_method = utils.callable_or_raise(\n                 getattr(parent, self.deserialize_method_name)\n             )\n@@\n     def _serialize(self, value, attr, obj, **kwargs):\n         if self._serialize_method is not None:\n+            if not self._serialize_method_pass_field_name:\n+                return self._serialize_method(obj)\n             return self._serialize_method(obj, field_name=attr)\n         return missing_\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo/src/marshmallow/fields.py
+```
+
+
+---
+
+<sub>⏱️ 1m 22s</sub>
+
+### ✅ `bash`
+
+**Run focused marshmallow method tests**
+
+$ docker exec bugbash-be0d1192 bash -c "cd /repo && python3 -m pytest tests/test_serialization.py::TestFieldSerialization::test_method_field_serialize_does_not_require_field_name_kwarg tests/test_schema.py::test_method_field tests/test_context.py::TestContext::test_context_method tests/test_serialization.py::TestFieldSerialization::test_method_field_does_not_swallow_attribute_error -xvs"
+
+<details>
+<summary>12 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 4 items
+
+tests/test_serialization.py::TestFieldSerialization::test_method_field_serialize_does_not_require_field_name_kwarg PASSED
+tests/test_schema.py::test_method_field PASSED
+tests/test_context.py::TestContext::test_context_method PASSED
+tests/test_serialization.py::TestFieldSerialization::test_method_field_does_not_swallow_attribute_error PASSED
+
+============================== 4 passed in 0.33s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 30s</sub>
+
+### 💬 Copilot
+
+The compatibility fix is behaving on the targeted cases. I’m running the requested regression suite now, then I’ll remove the temporary test so the final diff is code-only.
+
+---
+
+<sub>⏱️ 1m 32s</sub>
+
+### ✅ `bash`
+
+**Run requested regression test list**
+
+$ docker exec bugbash-be0d1192 bash -c "cd /repo && python3 -m pytest tests/test_context.py::TestContext::test_context_function tests/test_context.py::TestContext::test_context_method tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_load tests/test_schema.py::TestNestedSchema::test_exclude tests/test_schema.py::TestNestedSchema::test_list_field tests/test_schema.py::TestNestedSchema::test_nested tests/test_schema.py::TestNestedSchema::test_nested_function_field tests/test_schema.py::TestNestedSchema::test_nested_many_fields tests/test_schema.py::TestNestedSchema::test_nested_method_field tests/test_schema.py::TestNestedSchema::test_nested_only tests/test_schema.py::test_as_string tests/test_schema.py::test_can_serialize_time tests/test_schema.py::test_can_serialize_uuid tests/test_schema.py::test_class_variable tests/test_schema.py::test_custom_field tests/test_schema.py::test_datetime_formatted_field tests/test_schema.py::test_datetime_iso_field tests/test_schema.py::test_dump_many tests/test_schema.py::test_dump_returns_a_dict tests/test_schema.py::test_dumping_single_object_with_collection_schema tests/test_schema.py::test_dumps_many tests/test_schema.py::test_dumps_returns_a_string tests/test_schema.py::test_dumps_returns_json tests/test_schema.py::test_email_field tests/test_schema.py::test_exclude_fields tests/test_schema.py::test_exclude_in_init tests/test_schema.py::test_function_field tests/test_schema.py::test_integer_field tests/test_schema.py::test_method_field tests/test_schema.py::test_naive_datetime_field tests/test_schema.py::test_serialize_many tests/test_schema.py::test_serializer_dump tests/test_schema.py::test_serializing_basic_object tests/test_schema.py::test_serializing_dict tests/test_schema.py::test_serializing_generator tests/test_schema.py::test_serializing_none tests/test_schema.py::test_tz_datetime_field tests/test_schema.py::test_url_field tests/test_serialization.py::TestFieldSerialization::test_method_field_does_not_swallow_attribute_error -xvs"
+
+<details>
+<summary>47 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 39 items
+
+tests/test_context.py::TestContext::test_context_function PASSED
+tests/test_context.py::TestContext::test_context_method PASSED
+tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_load PASSED
+tests/test_schema.py::TestNestedSchema::test_exclude PASSED
+tests/test_schema.py::TestNestedSchema::test_list_field PASSED
+tests/test_schema.py::TestNestedSchema::test_nested PASSED
+tests/test_schema.py::TestNestedSchema::test_nested_function_field PASSED
+tests/test_schema.py::TestNestedSchema::test_nested_many_fields PASSED
+tests/test_schema.py::TestNestedSchema::test_nested_method_field PASSED
+tests/test_schema.py::TestNestedSchema::test_nested_only PASSED
+tests/test_schema.py::test_as_string PASSED
+tests/test_schema.py::test_can_serialize_time PASSED
+tests/test_schema.py::test_can_serialize_uuid PASSED
+tests/test_schema.py::test_class_variable PASSED
+tests/test_schema.py::test_custom_field PASSED
+tests/test_schema.py::test_datetime_formatted_field PASSED
+tests/test_schema.py::test_datetime_iso_field PASSED
+tests/test_schema.py::test_dump_many PASSED
+tests/test_schema.py::test_dump_returns_a_dict PASSED
+tests/test_schema.py::test_dumping_single_object_with_collection_schema PASSED
+tests/test_schema.py::test_dumps_many PASSED
+tests/test_schema.py::test_dumps_returns_a_string PASSED
+tests/test_schema.py::test_dumps_returns_json PASSED
+tests/test_schema.py::test_email_field PASSED
+tests/test_schema.py::test_exclude_fields PASSED
+tests/test_schema.py::test_exclude_in_init PASSED
+tests/test_schema.py::test_function_field PASSED
+tests/test_schema.py::test_integer_field PASSED
+tests/test_schema.py::test_method_field PASSED
+tests/test_schema.py::test_naive_datetime_field PASSED
+tests/test_schema.py::test_serialize_many PASSED
+tests/test_schema.py::test_serializer_dump PASSED
+tests/test_schema.py::test_serializing_basic_object PASSED
+tests/test_schema.py::test_serializing_dict PASSED
+tests/test_schema.py::test_serializing_generator PASSED
+tests/test_schema.py::test_serializing_none PASSED
+tests/test_schema.py::test_tz_datetime_field PASSED
+tests/test_schema.py::test_url_field PASSED
+tests/test_serialization.py::TestFieldSerialization::test_method_field_does_not_swallow_attribute_error PASSED
+
+============================== 39 passed in 0.16s ==============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 37s</sub>
+
+### 💬 Copilot
+
+The fix is green with the temporary regression in place. I’m reverting the test file now, then rerunning the requested suite so the final state is a code-only patch.
+
+---
+
+<sub>⏱️ 1m 37s</sub>
+
+### ✅ `bash`
+
+**Revert temporary test and show status**
+
+$ cd /tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo && git checkout -- tests/test_serialization.py && git --no-pager status --short
+
+```
+M src/marshmallow/fields.py
+?? final_prompt.txt
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 1m 46s</sub>
+
+### ✅ `bash`
+
+**Run requested regression test list after cleanup**
+
+$ docker exec bugbash-be0d1192 bash -c "cd /repo && python3 -m pytest tests/test_context.py::TestContext::test_context_function tests/test_context.py::TestContext::test_context_method tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_load tests/test_schema.py::TestNestedSchema::test_exclude tests/test_schema.py::TestNestedSchema::test_list_field tests/test_schema.py::TestNestedSchema::test_nested tests/test_schema.py::TestNestedSchema::test_nested_function_field tests/test_schema.py::TestNestedSchema::test_nested_many_fields tests/test_schema.py::TestNestedSchema::test_nested_method_field tests/test_schema.py::TestNestedSchema::test_nested_only tests/test_schema.py::test_as_string tests/test_schema.py::test_can_serialize_time tests/test_schema.py::test_can_serialize_uuid tests/test_schema.py::test_class_variable tests/test_schema.py::test_custom_field tests/test_schema.py::test_datetime_formatted_field tests/test_schema.py::test_datetime_iso_field tests/test_schema.py::test_dump_many tests/test_schema.py::test_dump_returns_a_dict tests/test_schema.py::test_dumping_single_object_with_collection_schema tests/test_schema.py::test_dumps_many tests/test_schema.py::test_dumps_returns_a_string tests/test_schema.py::test_dumps_returns_json tests/test_schema.py::test_email_field tests/test_schema.py::test_exclude_fields tests/test_schema.py::test_exclude_in_init tests/test_schema.py::test_function_field tests/test_schema.py::test_integer_field tests/test_schema.py::test_method_field tests/test_schema.py::test_naive_datetime_field tests/test_schema.py::test_serialize_many tests/test_schema.py::test_serializer_dump tests/test_schema.py::test_serializing_basic_object tests/test_schema.py::test_serializing_dict tests/test_schema.py::test_serializing_generator tests/test_schema.py::test_serializing_none tests/test_schema.py::test_tz_datetime_field tests/test_schema.py::test_url_field tests/test_serialization.py::TestFieldSerialization::test_method_field_does_not_swallow_attribute_error -xvs"
+
+<details>
+<summary>47 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 39 items
+
+tests/test_context.py::TestContext::test_context_function PASSED
+tests/test_context.py::TestContext::test_context_method PASSED
+tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_load PASSED
+tests/test_schema.py::TestNestedSchema::test_exclude PASSED
+tests/test_schema.py::TestNestedSchema::test_list_field PASSED
+tests/test_schema.py::TestNestedSchema::test_nested PASSED
+tests/test_schema.py::TestNestedSchema::test_nested_function_field PASSED
+tests/test_schema.py::TestNestedSchema::test_nested_many_fields PASSED
+tests/test_schema.py::TestNestedSchema::test_nested_method_field PASSED
+tests/test_schema.py::TestNestedSchema::test_nested_only PASSED
+tests/test_schema.py::test_as_string PASSED
+tests/test_schema.py::test_can_serialize_time PASSED
+tests/test_schema.py::test_can_serialize_uuid PASSED
+tests/test_schema.py::test_class_variable PASSED
+tests/test_schema.py::test_custom_field PASSED
+tests/test_schema.py::test_datetime_formatted_field PASSED
+tests/test_schema.py::test_datetime_iso_field PASSED
+tests/test_schema.py::test_dump_many PASSED
+tests/test_schema.py::test_dump_returns_a_dict PASSED
+tests/test_schema.py::test_dumping_single_object_with_collection_schema PASSED
+tests/test_schema.py::test_dumps_many PASSED
+tests/test_schema.py::test_dumps_returns_a_string PASSED
+tests/test_schema.py::test_dumps_returns_json PASSED
+tests/test_schema.py::test_email_field PASSED
+tests/test_schema.py::test_exclude_fields PASSED
+tests/test_schema.py::test_exclude_in_init PASSED
+tests/test_schema.py::test_function_field PASSED
+tests/test_schema.py::test_integer_field PASSED
+tests/test_schema.py::test_method_field PASSED
+tests/test_schema.py::test_naive_datetime_field PASSED
+tests/test_schema.py::test_serialize_many PASSED
+tests/test_schema.py::test_serializer_dump PASSED
+tests/test_schema.py::test_serializing_basic_object PASSED
+tests/test_schema.py::test_serializing_dict PASSED
+tests/test_schema.py::test_serializing_generator PASSED
+tests/test_schema.py::test_serializing_none PASSED
+tests/test_schema.py::test_tz_datetime_field PASSED
+tests/test_schema.py::test_url_field PASSED
+tests/test_serialization.py::TestFieldSerialization::test_method_field_does_not_swallow_attribute_error PASSED
+
+============================== 39 passed in 0.32s ==============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 50s</sub>
+
+### ✅ `bash`
+
+**Show final code diff**
+
+$ cd /tmp/bugbash_feature-add-e8d5e590_gpt-5.4_ilx__6x_/repo && git --no-pager diff -- src/marshmallow/fields.py
+
+<details>
+<summary>56 lines</summary>
+
+```diff
+diff --git a/src/marshmallow/fields.py b/src/marshmallow/fields.py
+index 521bba4..686fae0 100644
+--- a/src/marshmallow/fields.py
++++ b/src/marshmallow/fields.py
+@@ -7,6 +7,7 @@ import copy
+ import datetime as dt
+ import decimal
+ import email.utils
++import inspect
+ import ipaddress
+ import math
+ import numbers
+@@ -2029,13 +2030,37 @@ class Method(Field):
+         self.serialize_method_name = serialize
+         self.deserialize_method_name = deserialize
+         self._serialize_method = None
++        self._serialize_method_pass_field_name = False
+         self._deserialize_method = None
+ 
++    @staticmethod
++    def _method_accepts_field_name_arg(method) -> bool:
++        try:
++            parameters = inspect.signature(method).parameters.values()
++        except (TypeError, ValueError):
++            return False
++
++        return any(
++            parameter.kind is inspect.Parameter.VAR_KEYWORD
++            or (
++                parameter.name == "field_name"
++                and parameter.kind
++                in (
++                    inspect.Parameter.POSITIONAL_OR_KEYWORD,
++                    inspect.Parameter.KEYWORD_ONLY,
++                )
++            )
++            for parameter in parameters
++        )
++
+     def _bind_to_schema(self, field_name, parent):
+         if self.serialize_method_name:
+             self._serialize_method = utils.callable_or_raise(
+                 getattr(parent, self.serialize_method_name)
+             )
++            self._serialize_method_pass_field_name = (
++                self._method_accepts_field_name_arg(self._serialize_method)
++            )
+ 
+         if self.deserialize_method_name:
+             self._deserialize_method = utils.callable_or_raise(
+@@ -2046,6 +2071,8 @@ class Method(Field):
+ 
+     def _serialize(self, value, attr, obj, **kwargs):
+         if self._serialize_method is not None:
++            if not self._serialize_method_pass_field_name:
++                return self._serialize_method(obj)
+             return self._serialize_method(obj, field_name=attr)
+         return missing_
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 56s</sub>
+
+### 💬 Copilot
+
+Fixed the `fields.Method` regression in `src/marshmallow/fields.py`.
+
+`Method` now inspects the bound schema method once during binding and only passes `field_name=` when the method explicitly accepts `field_name` or `**kwargs`. That restores compatibility with the documented legacy signature `def my_method(self, obj)` while preserving the newer opt-in `field_name` behavior for methods that support it.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
