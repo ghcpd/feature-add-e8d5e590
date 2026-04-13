@@ -1,0 +1,11 @@
+# Workflow
+
+The environment variable `DEPS_IMAGE` contains the Docker image with all dependencies pre-installed.
+**All project code and tests MUST run inside this container:**
+
+```bash
+docker run --rm -v "$(pwd):/repo" -w /repo "$DEPS_IMAGE" python3 -m pytest tests/test_context.py::TestContext::test_context_function tests/test_context.py::TestContext::test_context_method tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_load tests/test_schema.py::TestNestedSchema::test_exclude tests/test_schema.py::TestNestedSchema::test_list_field tests/test_schema.py::TestNestedSchema::test_nested tests/test_schema.py::TestNestedSchema::test_nested_function_field tests/test_schema.py::TestNestedSchema::test_nested_many_fields tests/test_schema.py::TestNestedSchema::test_nested_method_field tests/test_schema.py::TestNestedSchema::test_nested_only tests/test_schema.py::test_as_string tests/test_schema.py::test_can_serialize_time tests/test_schema.py::test_can_serialize_uuid tests/test_schema.py::test_class_variable tests/test_schema.py::test_custom_field tests/test_schema.py::test_datetime_formatted_field tests/test_schema.py::test_datetime_iso_field tests/test_schema.py::test_dump_many tests/test_schema.py::test_dump_returns_a_dict tests/test_schema.py::test_dumping_single_object_with_collection_schema tests/test_schema.py::test_dumps_many tests/test_schema.py::test_dumps_returns_a_string tests/test_schema.py::test_dumps_returns_json tests/test_schema.py::test_email_field tests/test_schema.py::test_exclude_fields tests/test_schema.py::test_exclude_in_init tests/test_schema.py::test_function_field tests/test_schema.py::test_integer_field tests/test_schema.py::test_method_field tests/test_schema.py::test_naive_datetime_field tests/test_schema.py::test_serialize_many tests/test_schema.py::test_serializer_dump tests/test_schema.py::test_serializing_basic_object tests/test_schema.py::test_serializing_dict tests/test_schema.py::test_serializing_generator tests/test_schema.py::test_serializing_none tests/test_schema.py::test_tz_datetime_field tests/test_schema.py::test_url_field tests/test_serialization.py::TestFieldSerialization::test_method_field_does_not_swallow_attribute_error -xvs
+```
+
+Do NOT `pip install` on the host — the container already has everything.
+Make sure all tests passed after making changes.
