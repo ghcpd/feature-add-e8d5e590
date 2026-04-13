@@ -7,6 +7,7 @@ import copy
 import datetime as dt
 import decimal
 import email.utils
+import inspect
 import ipaddress
 import math
 import numbers
@@ -2029,12 +2030,36 @@ class Method(Field):
         self.serialize_method_name = serialize
         self.deserialize_method_name = deserialize
         self._serialize_method = None
+        self._serialize_method_pass_field_name = False
         self._deserialize_method = None
+
+    @staticmethod
+    def _method_accepts_field_name_arg(method) -> bool:
+        try:
+            parameters = inspect.signature(method).parameters.values()
+        except (TypeError, ValueError):
+            return False
+
+        return any(
+            parameter.kind is inspect.Parameter.VAR_KEYWORD
+            or (
+                parameter.name == "field_name"
+                and parameter.kind
+                in (
+                    inspect.Parameter.POSITIONAL_OR_KEYWORD,
+                    inspect.Parameter.KEYWORD_ONLY,
+                )
+            )
+            for parameter in parameters
+        )
 
     def _bind_to_schema(self, field_name, parent):
         if self.serialize_method_name:
             self._serialize_method = utils.callable_or_raise(
                 getattr(parent, self.serialize_method_name)
+            )
+            self._serialize_method_pass_field_name = (
+                self._method_accepts_field_name_arg(self._serialize_method)
             )
 
         if self.deserialize_method_name:
@@ -2046,6 +2071,8 @@ class Method(Field):
 
     def _serialize(self, value, attr, obj, **kwargs):
         if self._serialize_method is not None:
+            if not self._serialize_method_pass_field_name:
+                return self._serialize_method(obj)
             return self._serialize_method(obj, field_name=attr)
         return missing_
 
