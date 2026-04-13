@@ -2008,10 +2008,6 @@ class Method(Field):
 
     .. versionchanged:: 3.0.0
         Removed ``method_name`` parameter.
-    .. versionchanged:: 4.4.0
-        Serialize methods now receive ``field_name`` as a keyword argument,
-        allowing the same method to be reused across multiple fields with
-        different behavior based on which field is being serialized.
     """
 
     _CHECK_ATTRIBUTE = False
@@ -2046,7 +2042,7 @@ class Method(Field):
 
     def _serialize(self, value, attr, obj, **kwargs):
         if self._serialize_method is not None:
-            return self._serialize_method(obj, field_name=attr)
+            return self._serialize_method(obj)
         return missing_
 
     def _deserialize(self, value, attr, data, **kwargs):

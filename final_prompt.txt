@@ -1,0 +1,70 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant code and tests, and implement the smallest correct patch.
+
+## Repository
+- Repo: marshmallow-code/marshmallow
+- Local repo: /tmp/bugbash_feature-add-e8d5e590_claude-sonnet-4.6_ijgror8g/repo  (read & edit files here)
+- Docker container: bugbash-18a42040  (test here, repo mounted at /repo)
+
+## Problem Statement
+After upgrading marshmallow to the latest version, all my schemas that use `Method` fields are crashing with a `TypeError` when I try to serialize (dump) objects.
+
+I have a schema like this:
+
+```python
+from marshmallow import Schema, fields
+
+class ProductSchema(Schema):
+    name = fields.Str()
+    is_available = fields.Method('check_availability')
+
+    def check_availability(self, obj):
+        return obj.stock > 0
+```
+
+Before the upgrade, `ProductSchema().dump(product)` worked perfectly. Now it throws:
+
+```
+TypeError: ProductSchema.check_availability() got an unexpected keyword argument 'field_name'
+```
+
+I haven't changed any of my code — this started happening immediately after updating the package. It seems like marshmallow is now trying to pass some extra argument to my method that it didn't pass before.
+
+This affects every single schema in my project that uses `Method` fields. My serialize methods all follow the documented signature `def my_method(self, obj)` as shown in the marshmallow docs, so I'm confused about why they're suddenly receiving extra arguments.
+
+I'm on Python 3.10, installed marshmallow via pip. Not sure if this is a dependency conflict or something? I tried reinstalling from scratch in a fresh virtualenv and still get the same error.
+
+As a workaround, I found that adding `**kwargs` to all my method signatures fixes it, but I have dozens of schemas and this feels like a regression rather than something I should have to work around.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-18a42040 bash -c "cd /repo && pip install -e '.[dev]'"
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_feature-add-e8d5e590_claude-sonnet-4.6_ijgror8g/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-18a42040 bash -c "cd /repo && python3 -m pytest tests/test_context.py::TestContext::test_context_function tests/test_context.py::TestContext::test_context_method tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_load tests/test_schema.py::TestNestedSchema::test_exclude tests/test_schema.py::TestNestedSchema::test_list_field tests/test_schema.py::TestNestedSchema::test_nested tests/test_schema.py::TestNestedSchema::test_nested_function_field tests/test_schema.py::TestNestedSchema::test_nested_many_fields tests/test_schema.py::TestNestedSchema::test_nested_method_field tests/test_schema.py::TestNestedSchema::test_nested_only tests/test_schema.py::test_as_string tests/test_schema.py::test_can_serialize_time tests/test_schema.py::test_can_serialize_uuid tests/test_schema.py::test_class_variable tests/test_schema.py::test_custom_field tests/test_schema.py::test_datetime_formatted_field tests/test_schema.py::test_datetime_iso_field tests/test_schema.py::test_dump_many tests/test_schema.py::test_dump_returns_a_dict tests/test_schema.py::test_dumping_single_object_with_collection_schema tests/test_schema.py::test_dumps_many tests/test_schema.py::test_dumps_returns_a_string tests/test_schema.py::test_dumps_returns_json tests/test_schema.py::test_email_field tests/test_schema.py::test_exclude_fields tests/test_schema.py::test_exclude_in_init tests/test_schema.py::test_function_field tests/test_schema.py::test_integer_field tests/test_schema.py::test_method_field tests/test_schema.py::test_naive_datetime_field tests/test_schema.py::test_serialize_many tests/test_schema.py::test_serializer_dump tests/test_schema.py::test_serializing_basic_object tests/test_schema.py::test_serializing_dict tests/test_schema.py::test_serializing_generator tests/test_schema.py::test_serializing_none tests/test_schema.py::test_tz_datetime_field tests/test_schema.py::test_url_field tests/test_serialization.py::TestFieldSerialization::test_method_field_does_not_swallow_attribute_error -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the local repo at /tmp/bugbash_feature-add-e8d5e590_claude-sonnet-4.6_ijgror8g/repo.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Write a Verification Test**: Write a small focused test that reproduces the bug.
+   - The test should FAIL on the current code and PASS after your fix.
+   - Run the test to confirm it fails.
+4. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-add-e8d5e590_claude-sonnet-4.6_ijgror8g/repo.
+5. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-18a42040 bash -c "cd /repo && python3 -m pytest tests/test_context.py::TestContext::test_context_function tests/test_context.py::TestContext::test_context_method tests/test_options.py::TestFieldOrdering::test_declared_field_order_is_maintained_on_load tests/test_schema.py::TestNestedSchema::test_exclude tests/test_schema.py::TestNestedSchema::test_list_field tests/test_schema.py::TestNestedSchema::test_nested tests/test_schema.py::TestNestedSchema::test_nested_function_field tests/test_schema.py::TestNestedSchema::test_nested_many_fields tests/test_schema.py::TestNestedSchema::test_nested_method_field tests/test_schema.py::TestNestedSchema::test_nested_only tests/test_schema.py::test_as_string tests/test_schema.py::test_can_serialize_time tests/test_schema.py::test_can_serialize_uuid tests/test_schema.py::test_class_variable tests/test_schema.py::test_custom_field tests/test_schema.py::test_datetime_formatted_field tests/test_schema.py::test_datetime_iso_field tests/test_schema.py::test_dump_many tests/test_schema.py::test_dump_returns_a_dict tests/test_schema.py::test_dumping_single_object_with_collection_schema tests/test_schema.py::test_dumps_many tests/test_schema.py::test_dumps_returns_a_string tests/test_schema.py::test_dumps_returns_json tests/test_schema.py::test_email_field tests/test_schema.py::test_exclude_fields tests/test_schema.py::test_exclude_in_init tests/test_schema.py::test_function_field tests/test_schema.py::test_integer_field tests/test_schema.py::test_method_field tests/test_schema.py::test_naive_datetime_field tests/test_schema.py::test_serialize_many tests/test_schema.py::test_serializer_dump tests/test_schema.py::test_serializing_basic_object tests/test_schema.py::test_serializing_dict tests/test_schema.py::test_serializing_generator tests/test_schema.py::test_serializing_none tests/test_schema.py::test_tz_datetime_field tests/test_schema.py::test_url_field tests/test_serialization.py::TestFieldSerialization::test_method_field_does_not_swallow_attribute_error -xvs"
+6. **Iterate** until all tests pass.
+7. **Remove Your Verification Test**: Revert ALL test changes.
+   Use `git checkout -- <test_file>` in /tmp/bugbash_feature-add-e8d5e590_claude-sonnet-4.6_ijgror8g/repo to revert each test file.
+8. **Final Patch**: Run `cd /tmp/bugbash_feature-add-e8d5e590_claude-sonnet-4.6_ijgror8g/repo && git diff` to output the final patch
+   (bug fix only, no test additions).
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- The verification test is for development only — remove it before the final patch.
+- Ensure ALL existing tests still pass.
